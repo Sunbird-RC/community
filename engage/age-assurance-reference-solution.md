@@ -299,7 +299,7 @@ Accessing gaming, restricted content or apps.
 The same journey as the video, hands-on, on the Sunbird RC age verification reference implementation. Everything is already set up (a registry with synthetic citizens, a government issuer, a citizen wallet and two verifiers); nothing needs to be created. It follows the same three parties (issuer, citizen and wallet, verifier), and each step hands over to the next, so you move through them in order. Allow about 30 minutes, with a laptop browser and a smartphone.
 
 * **Who should join:** policy lead, registry owner, IT or architecture lead, and one verifier representative.
-* **What you need:** a laptop and an Android or iOS phone. No accounts to create: you sign in as a synthetic citizen the sandbox provides.
+* **What you need:** a laptop and an Android phone. No accounts to create: you sign in as a synthetic citizen the sandbox provides.
 * **Data:** synthetic only, kept for 30 days. Usage is counted by country and flow; no personal data is logged.
 
 **What the sandbox contains**
@@ -312,13 +312,37 @@ The same journey as the video, hands-on, on the Sunbird RC age verification refe
 | Web verifier     | A website that checks age across devices with a QR code, over OpenID4VP                     | [services/verifier-web](https://github.com/Sunbird-RC/sunbird-rc-reference-implementations/tree/main/services/verifier-web)       |
 | Mobile verifier  | A mobile app that checks age on the same device, opening the wallet with a deep link        | [services/verifier-mobile](https://github.com/Sunbird-RC/sunbird-rc-reference-implementations/tree/main/services/verifier-mobile) |
 
+**Sandbox links**
+
+| Link                                                                                     | Use it for                                                                  |
+| ---------------------------------------------------------------------------------------- | --------------------------------------------------------------------------- |
+| [Citizen wallet (Android)](https://sandbox-rc.sunbird.org/downloads/wallet.apk)          | Install on your phone before step 1.1                                       |
+| [Web verifier](https://sandbox-rc.sunbird.org/verifier/?age=18)                          | Model A, steps 3.1 to 3.3, on your laptop                                   |
+| [Mobile verifier (Android)](https://sandbox-rc.sunbird.org/downloads/verifier-mobile.apk) | Model B, steps 3.4 to 3.6, on the same phone as the wallet                  |
+| [Sandbox guide](https://sandbox-rc.sunbird.org/sandbox/)                                 | The demo password for the synthetic citizens below, and the same steps in English, French, Portuguese and Spanish |
+
+**Synthetic citizens**
+
+Sign in to the wallet with one of these usernames and the demo password shown on the [sandbox guide](https://sandbox-rc.sunbird.org/sandbox/). The sandbox keeps each citizen's age fixed, so Nikhil always turns 18 today and Sana tomorrow.
+
+| Citizen      | Username         | Age               | Result at an 18+ check      |
+| ------------ | ---------------- | ----------------- | --------------------------- |
+| Meera Nair   | `citizen.meera`  | 28                | Approved                    |
+| Leela Menon  | `citizen.leela`  | 30 (born 29 Feb)  | Approved                    |
+| Nikhil Rao   | `citizen.nikhil` | Turns 18 today    | Approved                    |
+| Sana Iqbal   | `citizen.sana`   | Turns 18 tomorrow | Denied                      |
+| Dana Okafor  | `citizen.dana`   | 17                | Denied                      |
+| Priya Sharma | `citizen.priya`  | 16                | Denied (passes a 16+ check) |
+| Alex Moreau  | `citizen.alex`   | 15                | Denied                      |
+| Arjun Das    | `citizen.arjun`  | 14                | Denied                      |
+
 {% hint style="info" %}
-For access to the hosted sandbox, or a guided half-day walkthrough with your team, contact the Centre for Open Societal Systems (COSS) at [info@coss.org.in](mailto:info@coss.org.in?subject=Sunbird%20RC%20Age%20Assurance%20Reference%20Solution%3A%20sandbox%20access%20and%20guided%20walkthrough\&body=Hello%20COSS%20team%2C%0A%0AWe%20would%20like%20access%20to%20the%20Sunbird%20RC%20Age%20Assurance%20sandbox%20and%20a%20guided%20walkthrough%20for%20our%20team.%0A%0ACountry%3A%0AOrganisation%3A%0ARole%3A%0ATeam%20members%20joining%3A%0APreferred%20dates%3A%0A%0AThank%20you.). To run the same sandbox on your own infrastructure, follow the [deployment and demo guide](https://github.com/Sunbird-RC/sunbird-rc-reference-implementations/blob/main/docs/deployment-and-demos.md).
+For a guided half-day walkthrough with your team, contact the Centre for Open Societal Systems (COSS) at [info@coss.org.in](mailto:info@coss.org.in?subject=Sunbird%20RC%20Age%20Assurance%20Reference%20Solution%3A%20sandbox%20access%20and%20guided%20walkthrough\&body=Hello%20COSS%20team%2C%0A%0AWe%20would%20like%20access%20to%20the%20Sunbird%20RC%20Age%20Assurance%20sandbox%20and%20a%20guided%20walkthrough%20for%20our%20team.%0A%0ACountry%3A%0AOrganisation%3A%0ARole%3A%0ATeam%20members%20joining%3A%0APreferred%20dates%3A%0A%0AThank%20you.). To run the same sandbox on your own infrastructure, follow the [deployment and demo guide](https://github.com/Sunbird-RC/sunbird-rc-reference-implementations/blob/main/docs/deployment-and-demos.md).
 {% endhint %}
 
 ### How to use the sandbox
 
-The sandbox follows the three parties of the ecosystem above, numbered the same way as Roles 1 to 3. You act as the citizen and watch each party respond. Each step uses the result of the one before, so go in order. Before you start, install the citizen wallet on your phone.
+The sandbox follows the three parties of the ecosystem above, numbered the same way as Roles 1 to 3. You act as the citizen and watch each party respond. Each step uses the result of the one before, so go in order. Before you start, install the [citizen wallet](https://sandbox-rc.sunbird.org/downloads/wallet.apk) on your phone.
 
 ### Stage 1 · Issuer: issue the credential
 
@@ -408,6 +432,8 @@ Try both verification models: A (steps 3.1 to 3.3) and B (steps 3.4 to 3.6). Eac
 
 {% hint style="success" %}
 To try another case, return to 1.1, pick a different citizen (for example, one aged 16) and see the verifier deny access. Try declining consent too: the verifier receives nothing.
+
+To switch citizen, first remove the previous age card from the wallet: the wallet shares the first matching card without asking. If Android asks which app to open, choose **Sunbird Wallet (Preview)**.
 {% endhint %}
 
 ## 5 · Reusable components
