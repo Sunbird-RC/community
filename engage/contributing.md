@@ -1,33 +1,42 @@
 # Contributing
 
-Thank you for your interest in contributing to Sunbird RC. You can contribute in any one of the following ways:
+Thank you for your interest in contributing to Sunbird Registry and Credentials (RC). Contributions of every kind are welcome, and you don't need to be a programmer to make one — reporting a bug, improving a page of these docs or answering someone's question all count.
 
-* [Report Bugs/Request Features](contributing.md#report-bugs-request-features)
-* [Contribute To The Core Registry](contributing.md#contribute-to-the-core-registry)
-* [Contribute To The Registry CLI](contributing.md#contribute-to-the-registry-cli)
-* [Improve Documentation](contributing.md#improve-documentation)
+<a href="https://github.com/Sunbird-RC/sunbird-rc-core?tab=contributing-ov-file#sunbird-rc-contributing-guide" class="button primary" data-icon="github">Read the contributing guide</a> <a href="https://github.com/Sunbird-RC/sunbird-rc-core/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22" class="button secondary">Find a good first issue</a>
 
-## Report Bugs/Request Features
+## Ask a question
 
-Something not working correctly? Something feels wrong? Or want to see a new feature added? [Open an issue](https://github.com/sunbird-rc/community/issues/new/choose)!
+Start with this documentation site, then search the [community discussions](https://github.com/Sunbird-RC/community/discussions). If you still need help, open a new discussion. See [Discussion Forum](https://rc.sunbird.org/engage/discussions) for all the ways to reach the community.
 
-## Contribute To The Core Registry
+## Report bugs or request features
 
-A contributing guide for the core registry does not exist as of now. PRs adding this are welcome!
+Search the [issue tracker](https://github.com/Sunbird-RC/sunbird-rc-core/issues) first, in case someone has already reported it. If not, [open an issue](https://github.com/Sunbird-RC/sunbird-rc-core/issues/new/choose) and pick the bug report or feature request template.
 
-## Contribute To The Registry CLI
+{% hint style="danger" %}
+Never report security vulnerabilities in a public issue. Use the **Security → Report a vulnerability** tab on the [sunbird-rc-core repository](https://github.com/Sunbird-RC/sunbird-rc-core/security) instead.
+{% endhint %}
 
-Take a look at the [contributing guide for the Registry CLI](https://github.com/Sunbird-RC/sunbird-rc-core/blob/main/tools/cli/contributing.md) and jump straight into fixing bugs or adding new features!
+## Contribute to the core registry and services
 
-## Improve Documentation
+The [Sunbird RC contributing guide](https://github.com/Sunbird-RC/sunbird-rc-core?tab=contributing-ov-file#sunbird-rc-contributing-guide) in the `sunbird-rc-core` repository covers everything you need: setting up and building the stack, which branch to work from, running the tests, and the checklist to complete before opening a pull request.
 
-The documentation is just a bunch of Markdown files in the [`community`](https://github.com/sunbird-rc/community/) repository. Feel free to open a PR that:
+## Contribute to the Registry CLI
 
-* makes the docs clearer/easier to understand
-* fixes typos
-* adds a section about something new
-* adds something that was previously left out of docs
+Take a look at the [contributing guide for the Registry CLI](https://github.com/Sunbird-RC/registry-cli/blob/main/contributing.md) and jump straight into fixing bugs or adding new features.
 
-### Thanks!
+## Improve documentation
 
-Thank you for your contribution!!
+Documentation fixes are real contributions and an ideal first one — if something tripped you up during setup, that's a genuine bug. Most user-facing documentation lives on this site; Markdown in the `sunbird-rc-core` repository covers the build, the services and the compose setup.
+
+Useful documentation contributions include:
+
+* making a page clearer or easier to follow
+* fixing typos, broken links or wrong commands
+* adding a section about something new
+* documenting something that was previously left out
+
+To suggest a change to this site, [open an issue](https://github.com/Sunbird-RC/sunbird-rc-core/issues/new/choose) naming the page and what should change. For in-repository docs, open a pull request.
+
+## Before you start
+
+Read the [Contribution Guidebook](https://rc.sunbird.org/engage/contribution-guidebook) to see how we work as a community, and the [Code of Conduct](https://rc.sunbird.org/engage/code-of-conduct) that everyone taking part is expected to follow.

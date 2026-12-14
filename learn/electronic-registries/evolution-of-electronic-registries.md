@@ -1,2 +1,0 @@
-# Evolution of Electronic Registries
-

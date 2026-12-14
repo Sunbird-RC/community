@@ -1,0 +1,12 @@
+- tag: new-release
+  label: New release
+  icon: rocket
+  color: red
+- tag: improvements
+  label: Improvements
+  icon: sparkles
+  color: yellow
+- tag: fixes
+  label: Fixes
+  icon: screwdriver-wrench
+  color: green

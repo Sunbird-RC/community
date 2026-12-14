@@ -1,25 +1,42 @@
-# Introduction
+---
+cover: .gitbook/assets/Your_paragraph_text_2.png
+coverY: 0
+layout:
+  width: default
+  cover:
+    visible: true
+    size: full
+    mask: none
+  title:
+    visible: true
+  description:
+    visible: true
+  tableOfContents:
+    visible: true
+  outline:
+    visible: true
+  pagination:
+    visible: true
+  metadata:
+    visible: true
+  tags:
+    visible: true
+  actions:
+    visible: true
+  anchors:
+    visible: true
+---
 
-All digital platforms require master data and actor (person/entity/thing) data related to that system be maintained for identification, validation, etc. For example, a property tax system needs to maintain master data about properties, land boundaries, tax codes, tax payers, inspection officers, etc. in a structured and validated fashion so as to help manage the property tax transaction in a seamless manner.
+# Welcome Aboard!
 
-As the world becomes data rich, it is essential that various data about people, entities, geographies, resources, assets, etc. are made available in electronic registries with Open APIs for other applications to seamlessly validate and use attested and authenticated data. This is even more critical when it comes to people and entities where various claims can be electronically validated against such registries via open APIs avoiding paper-based validations, thus increasing trust while decreasing cost of validation.
+Sunbird RC is a best-in-class open-source framework for building electronic registries and issuing verifiable credentials. It enables governments and organisations to build trusted registries of people, institutions and assets, from teachers and health workers to schools, and keep that data accurate, verified and ready to use. Sunbird RC is part of Sunbird, a Digital Public Good, and gives every adopter a proven foundation for digital trust, so no one has to build it from scratch.
 
-Traditionally such data is owned and maintained within registers and kept frequently updated. But there are three big issues that are very common among most of these systems;
+{% hint style="info" %}
+Subscribe to the Sunbird Newsletter for the latest updates <a href="https://zcmp.in/9UG8" class="button primary small" data-icon="envelope">Subscribe to the newsletter</a>
+{% endhint %}
 
-* **LIVENESS**:Data in these registries often becomes outdated due to its dynamic nature, necessitating frequent and resource-intensive updates. For instance, details about schools and teachers may become stale, leading to periodic data collection and digitization effort
-* **REUSEABLITY**: Even if such data is maintained by one system, it is not available to be reused by other systems forcing every department needing such data to repeat data collection and maintenance.
-* **TRUSTWORTHINESS**: When data is exchanged between systems, trust of that data is established by ensuring the entire record itself is digitally signed and the fact that registry record comes with attestations along with the data. For example, a list of schools downloaded as a CSV file from a portal cannot be trusted by other systems since there is no guarantee that it is authentic and has not been edited subsequently.
+<p align="center"><strong>Credentials:</strong> v2.1.0 · <strong>Registry:</strong> v2.0.3 · <strong>Last updated:</strong> October 2026</p>
 
-The government, educational industry, and other ecosystems issue certificates, licenses, etc. Availability of these in paper form creates issues of low trust, lack of credibility, information asymmetry, time consuming physical verification, and non-portability amongst many others. Additionally, it is difficult to verify the legitimacy of these documents. Verification is a time-consuming and challenging procedure that frequently takes weeks or even months to complete. Moreover, Users have very little control over who has access to their personal information, where their papers are stored, and how they are used.
+<p align="center"><a href="use/getting-started/" class="button primary" data-icon="sparkle">Get started</a><a href="https://github.com/Sunbird-RC/sunbird-rc-core" class="button secondary" data-icon="github">View on Github</a> <a href="use/releases/credentialing/v2.1.0-latest-release.md" class="button primary" data-icon="rocket">Latest release</a></p>
 
-#### _An interoperable and unified registry infrastructure needs to be built to enable "live", "reusable", and “trustworthy” registries as a “single source of truth” to address the above three core issues._
-
-**Sunbird RC** is a "low code" framework to enable organizations to rapidly build next generation electronic registries and verifiable credentials. Sunbird RC uses a set of configurations to rapidly build out registries, automatically generate CRUD (create/ read/ update/ delete) APIs without any coding, enable registry searches and access via open APIs, issue and manage verifiable credentials, manage user consent flows if required, manage attestation and verification flows, etc.
-
-Sunbird RC is listed as a global Digital Public Good (DPG) within the [Digital Public Good Alliance (DPGA) registry](https://digitalpublicgoods.net/registry/). It meets the DPG standard of privacy and other applicable best practices, does no harm by design, and is of high relevance for attainment of the United Nations 2030 Sustainable Development Goals. Sunbird RC is the core engine within [DIVOC](https://divoc.dev/), a globally recognized DPG for vaccination and health credentialing. Sunbird RC is also part of India's massively adopted [DIKSHA](https://diksha.gov.in/) school education platform used at population scale.
-
-Sunbird RC is open sourced under [MIT license](https://opensource.org/licenses/MIT). Any individual or organisation can leverage this building block for free for their purposes in accordance with the MIT license. We strongly encourage you to participate in the community and contribute back to help improve this project.
-
-_**“This website abides by the**_ [_**Terms of Use**_](https://sunbird.org/terms-conditions) _**and**_ [_**Privacy Policy**_](https://sunbird.org/privacy-policy) _**of**_ [_**www.sunbird.org**_](http://www.sunbird.org)_**.”**_
-
-_“Copyright © 2021 EkStep Foundation. This work is licensed under a_ [_Creative Commons Attribution (CC-BY-4.0) International License_](https://creativecommons.org/licenses/by/4.0/) _unless otherwise noted.”_
+<table data-view="cards"><thead><tr><th></th><th></th></tr></thead><tbody><tr><td><strong>Secure by Design</strong></td><td>Every credential is cryptographically signed, sensitive data is encrypted, and keys are managed in Vault.</td></tr><tr><td><strong>Designed to Scale</strong></td><td>Independent microservices on Kubernetes can be scaled horizontally as a registry grows.</td></tr><tr><td><strong>Resilient Under Load</strong></td><td>Entity creation can be processed asynchronously through Kafka to absorb spikes in demand.</td></tr><tr><td><strong>Open by Default</strong></td><td>Built on W3C Verifiable Credentials and DIDs, with no vendor lock-in, so credentials can be verified anywhere.</td></tr><tr><td><strong>Registries Without Code</strong></td><td>Define a schema, and Sunbird RC automatically generates the APIs, attestation workflows and credentials.</td></tr><tr><td><strong>Instant Verification</strong></td><td>Anyone can verify a credential in seconds by scanning a QR code, even offline.</td></tr></tbody></table>

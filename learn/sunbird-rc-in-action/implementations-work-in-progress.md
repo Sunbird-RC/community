@@ -1,2 +1,0 @@
-# Implementations (Work in Progress)
-

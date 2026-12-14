@@ -1,11 +1,37 @@
+---
+description: >-
+  Stand up trusted registries and verifiable credentials quickly — for any
+  domain.
+---
+
 # Why do we need Sunbird RC?
 
 {% embed url="https://www.youtube.com/watch?v=zWDyQWuB_lw" %}
 
-Sunbird RC can be used to quickly build numerous national registries of individuals, objects, and entities for a variety of domains. Adopters can rapidly build core electronic registries through configurable schemas and workflows. All needed APIs, workflows, and a default user experience are automatically created for key registry stakeholders.
+Sunbird RC lets you quickly build registries of individuals, objects and entities for a wide variety of domains.
 
-Sunbird RC provides microservices to issue portable standard schema based [W3C](https://www.w3.org/TR/vc-data-model/) VC complaint credentials with attestation and verification flows. These credentials may be printed with QR codes, can be translated into many languages, and are instantly verifiable. Sunbird RC, facilitates enrollment, authentication, data ownership, search, issuance and management of verifiable credentials, claim attestation flows between user and attester, sharing of credentials with user consent, amongst others.
+{% hint style="info" %}
+Sunbird RC is one open-source package with two components, **Registry** and **Credentials**. You can use either one on its own, or both together. Each component has its own release line and version number.
+{% endhint %}
 
-Sunbird RC is designed to be scalable, enabling organizations to handle large volumes of digital identities and credentials with ease. The system can handle both synchronous and asynchronous updates, making it easy to keep data up to date. It is built on open standards and protocols, making it interoperable with other systems and platforms. This ensures that organizations can easily integrate with other systems and applications without having to reinvent the wheel.
+## Build registries through configuration
 
-Overall, Sunbird Registry and Credentials provide a secure and scalable solution for managing and verifying digital identities and credentials, making it easier for organizations to manage access and permissions, and enabling individuals to have greater control over their data.
+Adopters build core electronic registries using configurable schemas and workflows. Sunbird RC then automatically creates all the APIs, workflows and a default user experience needed by key registry stakeholders.
+
+## Issue credentials people can carry and verify
+
+Sunbird RC provides microservices to issue portable, standard schema-based credentials that are compliant with the [W3C Verifiable Credentials](https://www.w3.org/TR/vc-data-model/) data model, with built-in attestation and verification flows. Credentials can be issued from a Sunbird RC Registry or from any existing system of record. These credentials:
+
+* can be printed with QR codes
+* can be translated into many languages
+* can be verified by anyone, using the issuer's public key
+
+Along the way, Sunbird RC handles enrolment, authentication, data ownership, search, issuance and management of verifiable credentials, claim attestation between users and attesters, and sharing of credentials with user consent.
+
+## Built to scale and integrate
+
+<table data-search="false"><thead><tr><th width="200">Quality</th><th>What it means</th></tr></thead><tbody><tr><td><strong>Scalable</strong></td><td>Built from independently deployable microservices that can be scaled horizontally as volumes grow.</td></tr><tr><td><strong>Always up to date</strong></td><td>Supports both synchronous and asynchronous updates, so data stays current.</td></tr><tr><td><strong>Interoperable</strong></td><td>Built on open standards and protocols, so it integrates with other systems and applications without reinventing the wheel.</td></tr></tbody></table>
+
+{% hint style="info" %}
+**In short:** Sunbird RC gives organizations a secure, scalable way to manage and verify digital identities and credentials — making access and permissions easier to manage, and giving individuals greater control over their own data.
+{% endhint %}

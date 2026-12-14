@@ -1,9 +1,33 @@
 # Roadmap
 
-## High level Roadmap
+Sunbird RC is one package with two components, Registry and Credentials, which can be used on their own or together. Each component has its own release line. This page shows what is released today, what comes next, and what is planned later for each.
 
-<table><thead><tr><th width="396">Items</th><th width="139" data-type="select">Status (Core)</th><th data-type="select">Status (Admin Portal)</th></tr></thead><tbody><tr><td><strong>Bootstrapping Registry (for Adopters)</strong></td><td></td><td></td></tr><tr><td>Defining schema as per policy</td><td></td><td></td></tr><tr><td>Defining presentation template </td><td></td><td></td></tr><tr><td>Configuring Attestation Workflow</td><td></td><td></td></tr><tr><td>Entity level access</td><td></td><td></td></tr><tr><td>Version schema</td><td></td><td></td></tr><tr><td>Decoupling keycloak</td><td></td><td></td></tr><tr><td>Multitenancy</td><td></td><td></td></tr><tr><td><strong>Verifiable Credential (VC)</strong></td><td></td><td></td></tr><tr><td>Defining schema and template (W3C compliant) </td><td></td><td></td></tr><tr><td>Multiple keys and Key rotation</td><td></td><td></td></tr><tr><td>Public key distribution</td><td></td><td></td></tr><tr><td><strong>Ownership</strong></td><td></td><td></td></tr><tr><td>Onboarding Users (bulk invite)</td><td></td><td></td></tr><tr><td>Self registration invite (sync and async)</td><td></td><td></td></tr><tr><td><strong>Attestation and Claims</strong></td><td></td><td></td></tr><tr><td>Self Attestation</td><td></td><td></td></tr><tr><td>Internal: Making a claim, Attesting a claim, Multilevel Attestation </td><td></td><td></td></tr><tr><td>External: Connecting to 3rd party </td><td></td><td></td></tr><tr><td>Validity (TTL)</td><td></td><td></td></tr><tr><td><strong>Consent</strong></td><td></td><td></td></tr><tr><td>Create an async(inbox based) framework to receive consent requests to grant or revoke the consent access.</td><td></td><td></td></tr><tr><td>Grant or Deny access to private fields</td><td></td><td></td></tr><tr><td><strong>Verification</strong></td><td></td><td></td></tr><tr><td>SDK to validate VC</td><td></td><td></td></tr><tr><td><strong>Analytics</strong></td><td></td><td></td></tr><tr><td>Basic Analytics</td><td></td><td></td></tr><tr><td><strong>Digital Wallet</strong></td><td></td><td></td></tr><tr><td>Store Personal Credentials</td><td></td><td></td></tr></tbody></table>
+## Status labels
 
-### Roadmap Link
+| Label              | Meaning                                                        |
+| ------------------ | -------------------------------------------------------------- |
+| **Released**       | Available in a published release and supported.                |
+| **Experimental**   | Available, but may change; not recommended for production yet. |
+| **In Development** | Actively being built; not yet in a release.                    |
+| **Roadmap**        | Planned for a future release; scope may change.                |
 
-{% embed url="https://github.com/orgs/Sunbird-RC/projects/16/views/1?layout=board" %}
+## Current
+
+* **Credentials v2.1.0** — Released. See the [v2.1.0 release notes](../use/releases/credentialing/v2.1.0-latest-release.md).
+* **Registry v2.0.3** — Released. See the [v2.0.3 release notes](../use/releases/registry/v2.0.3.md).
+
+## Next
+
+* **Authority Service** (Registry + Credentials) — In Development. A domain-neutral administrative layer for multi-tenant access control, configuration and record review. Target release to be confirmed. See [Authority Service](../learn/readme/core-capabilities.md#authority-service).
+
+{% hint style="info" %}
+**Coming soon.** Full scope for the next release of each component will be published here.
+{% endhint %}
+
+## Later
+
+{% hint style="info" %}
+**Coming soon.** Longer-term roadmap items will be published here.
+{% endhint %}
+
+In the meantime, you can follow progress and share ideas on [GitHub](https://github.com/orgs/Sunbird-RC/discussions).

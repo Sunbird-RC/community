@@ -1,0 +1,5 @@
+# Schema Setup
+
+Entities in Sunbird RC are defined by JSON schemas. Start with the concepts, then write your own.
+
+<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th></tr></thead><tbody><tr><td><strong>Introduction To Schemas</strong></td><td>What an entity is, using the sample Teacher and Student schemas.</td><td><a href="/broken/pages/b57wrqeqEwOSp3G6spul">Broken link</a></td></tr><tr><td><strong>Creating Your Own Schemas</strong></td><td>Write a schema, drop it in, and restart the registry.</td><td><a href="/broken/pages/1pD1ancxYXe7OwtQxmrl">Broken link</a></td></tr><tr><td><strong>Schema Configuration</strong></td><td>The <code>_osConfig</code> block: visibility, indexes, roles, attestation, templates.</td><td><a href="/broken/pages/aHPmnDhOUX38jkvv5g50">Broken link</a></td></tr><tr><td><strong>Create Schemas With Custom Password</strong></td><td>Let entities set their own password at invite time.</td><td><a href="/broken/pages/beFNDrOe0KpjrJe8Urof">Broken link</a></td></tr></tbody></table>
