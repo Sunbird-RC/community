@@ -187,7 +187,7 @@ The organisation that needs age assurance before providing a service: an online 
 3. **Decide** to grant or deny access to its service.
 4. **Protect:** keep only the result, not personal data.
 
-#### In-house flows
+##### In-house flows
 
 | Flow             | Steps                                                                |
 | ---------------- | -------------------------------------------------------------------- |
@@ -501,7 +501,7 @@ Adoption is progressive: each phase proves the next is ready. The same open-sour
 
 Questions? Contact us on the [community forum](https://rc.sunbird.org/engage/discussions) or by [email](mailto:info@coss.org.in?subject=Sunbird%20RC%20Age%20Assurance%20Reference%20Solution%3A%20implementation%20support\&body=Hello%20COSS%20team%2C%0A%0AWe%20are%20exploring%20the%20Sunbird%20RC%20Age%20Assurance%20Reference%20Solution%20and%20would%20like%20implementation%20support.%0A%0ACountry%3A%0AOrganisation%3A%0ARole%3A%0ACurrent%20phase%20%28exploring%2C%20proof%20of%20concept%2C%20pilot%20or%20national%20scale%29%3A%0AAuthoritative%20date%20of%20birth%20source%3A%0AWhat%20we%20need%20help%20with%3A%0A%0AThank%20you.) for implementation support.
 
-## Reference: Brazil proof of concept
+## Reference: Brazil PoC
 
 Brazil has run an age verification proof of concept on its national identity infrastructure, using the open-source components described here. It shows how issuer, wallet and verifiers come together in practice.
 
