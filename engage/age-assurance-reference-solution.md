@@ -311,7 +311,7 @@ The same journey as the video, hands-on, on the Sunbird RC age verification refe
 | Citizen wallet   | Open-source Paradym wallet customised for Sunbird RC                                        | [vendor/paradym-wallet](https://github.com/Sunbird-RC/sunbird-rc-reference-implementations/tree/main/vendor/paradym-wallet)       |
 | Web verifier     | A website that checks age across devices with a QR code, over OpenID4VP                     | [services/verifier-web](https://github.com/Sunbird-RC/sunbird-rc-reference-implementations/tree/main/services/verifier-web)       |
 | Mobile verifier  | A mobile app that checks age on the same device, opening the wallet with a deep link        | [services/verifier-mobile](https://github.com/Sunbird-RC/sunbird-rc-reference-implementations/tree/main/services/verifier-mobile) |
-| Age applications | Three demo services: an e-commerce checkout (21+), a retail counter (16+) and a social media sign-up (18+). Each asks for one age answer and nothing else | Coming soon |
+| Age applications | Three demo services: an e-commerce checkout (21+), a retail counter (16+) and a social media sign-up (18+). Each asks for one age answer and nothing else | — |
 
 **Sandbox links**
 
