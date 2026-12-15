@@ -19,11 +19,11 @@ A short animated story that follows Maya, aged 16, from the government issuer th
 
 {% embed url="https://drive.google.com/file/d/1Y7x-BB1QwczNDo2GKpcaSEvRFSrEH4k-/view?usp=sharing" %}
 
-## 1 · Why: challenge and vision
+## Why: challenge and vision
 
 Most age checks today are either unverified or collect far more personal data than they need. Verifiable Credentials (VCs[^1]) let citizens prove their age with consent, using identity data the government already holds, and reveal nothing else.
 
-### How it works today
+##### **How it works today**
 
 <table data-view="cards"><thead><tr><th></th><th></th></tr></thead><tbody><tr><td><strong>Self-declaration</strong></td><td>Citizens tick "I am over 18" with no check.</td></tr><tr><td><strong>Unverified data entry</strong></td><td>A typed date of birth that nobody validates.</td></tr><tr><td><strong>Full identity exposure</strong></td><td>Citizens upload their complete national ID.</td></tr><tr><td><strong>Video verification</strong></td><td>Live calls with an agent: slow, costly and invasive.</td></tr></tbody></table>
 
@@ -31,7 +31,7 @@ Most age checks today are either unverified or collect far more personal data th
 No verification means fraud. Full ID means privacy loss. Video calls don't scale.
 {% endhint %}
 
-### With Verifiable Credentials
+##### **With Verifiable Credentials**
 
 Citizens keep a credential, signed by an authoritative government issuer, in a digital wallet[^2]. When a service asks for proof of age, the citizen reviews the request and consents or declines. The verifier (the service provider) validates the credential, grants access, and learns nothing else.
 
@@ -41,14 +41,14 @@ Citizens keep a credential, signed by an authoritative government issuer, in a d
 | **Holder**   | Citizen consents to share                     |
 | **Verifier** | Service validates "Over 18" and grants access |
 
-### Why now
+**Why now**
 
 * **Youth protection laws:** keep young people safe from alcohol, tobacco, gambling and age-sensitive content and purchases, online and offline.
 * **Data protection laws:** the EU's [General Data Protection Regulation (GDPR)](https://eur-lex.europa.eu/eli/reg/2016/679/oj), the [California Consumer Privacy Act (CCPA)](https://oag.ca.gov/privacy/ccpa) and similar laws call for consent and collecting only what is needed.
 * **Digital identity programmes:** national ID investments can now support everyday services without exposing identity.
 * **Children's online safety:** platforms are expected to confirm age while collecting as little data as possible.
 
-### What your country gains
+##### What your country gains
 
 <table data-view="cards"><thead><tr><th></th><th></th></tr></thead><tbody><tr><td><strong>Decentralised</strong></td><td>The credential lives in the citizen's wallet. Verifiers check the issuer's signature; no central database is queried per check.</td></tr><tr><td><strong>Issued to every citizen who wants it</strong></td><td>Any citizen who wants age-restricted services can request it once and reuse it everywhere.</td></tr><tr><td><strong>Shared only with consent</strong></td><td>Presented only when the citizen agrees to a verifier's request; if they decline, nothing is shared.</td></tr></tbody></table>
 
@@ -57,9 +57,9 @@ Citizens keep a credential, signed by an authoritative government issuer, in a d
 * **Untracked:** government doesn't see where credentials are used.
 * **Scalable:** instant, digital, no manual review.
 
-## 2 · How the solution works
+## How the solution works
 
-### The ecosystem on an open foundation
+##### The ecosystem
 
 Age assurance works as four roles on a common foundation of interoperability and trust, not a fixed set of systems built in sequence. Your choices at each role depend on the infrastructure and institutions your country already has.
 
@@ -71,7 +71,7 @@ Age assurance works as four roles on a common foundation of interoperability and
 **4 · Optional: VaaS, a shared verification service.** Verification as a Service (VaaS[^3]) validates for micro, small and medium enterprises (MSMEs[^4]) and others without their own VC infrastructure.
 {% endhint %}
 
-### Foundation across all four roles: open, interoperable and decentralised
+##### The open foundation
 
 Not a step, but the base that lets issuer, wallet, verifier and VaaS work together. Countries choose the components that fit, rather than building a fixed set of systems in sequence.
 
@@ -89,7 +89,7 @@ Not a step, but the base that lets issuer, wallet, verifier and VaaS work togeth
 Issuance and verification are separate: the issuer signs once, and verifiers check the credential wherever it is presented. The government does not see where it is used.
 {% endhint %}
 
-### Role 1 · Issuer: authoritative issuer and credential
+### Role 1 · Issuer
 
 An authorised government body or trusted institution that already holds authoritative citizen data, such as date of birth (DoB). Registry, credential type and issuance sit together at the issuer.
 
@@ -98,14 +98,14 @@ An authorised government body or trusted institution that already holds authorit
 * The credential is digitally signed and issued to the citizen.
 * The issuer's keys, DIDs, schemas and credential policies establish its source and authenticity.
 
-#### A · Identity source
+##### A · Identity source
 
 | Option       | Source                               | Description                                                                                      | Effort                                        |
 | ------------ | ------------------------------------ | ------------------------------------------------------------------------------------------------ | --------------------------------------------- |
 | **Option 1** | National identity registry           | ID card registry, population register or similar, with citizen DoB.                              | Low: data already exists and is authoritative |
 | **Option 2** | Authoritative government institution | Health ministry, education authority or another authorised body, if no national registry exists. | Medium: may need data governance agreements   |
 
-#### B · Credential type
+##### B · Credential type
 
 | Option       | Credential                                  | Description                                                                                                                  | Format and fit                                             |
 | ------------ | ------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------- |
@@ -120,7 +120,7 @@ Sunbird RC connects to your existing registry (or hosts one where needed) and is
 
 **Your decision:** which authoritative source holds reliable DoB data? Which credential type, and which age thresholds do your laws require?
 
-### Role 2 · Citizen wallet: store and control
+### Role 2 · Citizen wallet
 
 The credential sits in a wallet the citizen controls. Governments, issuers or ecosystem providers may offer wallet apps, but the citizen can choose any compatible wallet. The wallet:
 
@@ -129,7 +129,7 @@ The credential sits in a wallet the citizen controls. Governments, issuers or ec
 * Asks for consent before sharing.
 * Shares only the required credential or proof, where supported.
 
-#### A · Wallets that can be provided
+##### A · Wallets that can be provided
 
 | Your situation                  | Approach                    | Description                                                                                                                                                 | Effort                                        |
 | ------------------------------- | --------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------- |
@@ -137,11 +137,11 @@ The credential sits in a wallet the citizen controls. Governments, issuers or ec
 | **Your app is not a VC wallet** | Add a VC wallet with an SDK | Extend your existing government app with VC wallet capability. Software development kits (SDKs) available.                                                  | Low to medium; keep your user base            |
 | **You have no app**             | Start a new wallet app      | Begin from an available open-source wallet such as Inji Wallet or Paradym (customised in the Sunbird RC reference implementation), and white-label[^13] it. | Medium to high; citizens must adopt a new app |
 
-#### B · The citizen's choice
+##### B · The citizen's choice
 
 Any compliant wallet can receive the same credential: private and open-source VC wallets that implement the same open standards and meet your country's laws and policies (for example, through a memorandum of understanding (MOU) or certification). Interoperable by standard, with no lock-in for citizens.
 
-#### C · Consent at every request
+##### C · Consent at every request
 
 Nothing is shared without the citizen's explicit consent. The wallet shows who is asking, what will be shared and what stays private. The citizen consents to the whole request, or declines and nothing is shared.
 
@@ -173,14 +173,14 @@ Nothing is shared without the citizen's explicit consent. The wallet shows who i
 
 **Your decision:** which wallet will be provided, what must other wallets meet to receive the credential, and how should consent be shown and recorded?
 
-### Role 3 · Verifier: request and validate age
+### Role 3 · Verifier
 
 The organisation that needs age assurance before providing a service: an online platform, retailer, financial service, government service or other acceptance[^14] party.
 
 * Requests only the proof required, such as "Over 18", not necessarily the DoB or full identity.
 * Larger organisations verify the credential themselves, with their own infrastructure, application programming interfaces (APIs) or SDKs (e.g. the Sunbird RC verifier over OpenID4VP).
 
-#### What every verifier does
+##### What every verifier does
 
 1. **Request** only the age threshold its law or policy requires.
 2. **Validate** the issuer's signature and the credential's status.
@@ -203,7 +203,7 @@ Typical verifiers: e-commerce and delivery platforms · social media and gaming 
 
 **Your decision:** which sectors and services must verify age in your country, and how will verifiers be onboarded?
 
-### Role 4 (optional) · VaaS: shared verification service
+### Role 4 (optional) · VaaS
 
 Not every organisation needs its own verification infrastructure. MSMEs and other service providers can use Verification as a Service (VaaS), operated by:
 
@@ -211,29 +211,29 @@ Not every organisation needs its own verification infrastructure. MSMEs and othe
 * NGOs or third-sector organisations; or
 * private-sector providers.
 
-#### How VaaS works
+##### How VaaS works
 
 {% stepper %}
 {% step %}
-### The citizen consents
+##### The citizen consents
 
 The shop receives the credential.
 {% endstep %}
 
 {% step %}
-### The shop sends the credential
+##### The shop sends the credential
 
 The shop sends it to the VaaS endpoint (a simple HTTPS call).
 {% endstep %}
 
 {% step %}
-### VaaS validates the credential
+##### VaaS validates the credential
 
 VaaS validates it and replies "Yes, over 18" or "No".
 {% endstep %}
 
 {% step %}
-### The shop decides
+##### The shop decides
 
 The shop allows or declines the sale.
 {% endstep %}
@@ -247,7 +247,7 @@ VaaS does the technical validation for the verifier and returns only the result.
 
 **Your decision:** who will operate VaaS in the proof of concept (PoC[^15]), pilot and at national scale, and how will they be authorised?
 
-## 3 · Use cases: where it applies
+## Use cases: where it applies
 
 One credential works online and in person, for large platforms and small businesses alike. In every case, the verifier requests proof of age, the citizen consents, and the verifier grants access.
 
@@ -292,9 +292,9 @@ Accessing gaming, restricted content or apps.
 {% endtab %}
 {% endtabs %}
 
-## 4 · Try the sandbox
+## Try the sandbox
 
-### Experience it yourself
+##### Experience it yourself
 
 The same journey as the video, hands-on, on the Sunbird RC age verification reference implementation. Everything is already set up (a registry with synthetic citizens, a government issuer, a citizen wallet and two verifiers); nothing needs to be created. It follows the same three parties (issuer, citizen and wallet, verifier), and each step hands over to the next, so you move through them in order. Allow about 30 minutes, with a laptop browser and a smartphone.
 
@@ -314,12 +314,12 @@ The same journey as the video, hands-on, on the Sunbird RC age verification refe
 
 **Sandbox links**
 
-| Link                                                                                     | Use it for                                                                  |
-| ---------------------------------------------------------------------------------------- | --------------------------------------------------------------------------- |
-| [Citizen wallet (Android)](https://sandbox-rc.sunbird.org/downloads/wallet.apk)          | Install on your phone before step 1.1                                       |
-| [Web verifier](https://sandbox-rc.sunbird.org/verifier/?age=18)                          | Model A, steps 3.1 to 3.3, on your laptop                                   |
-| [Mobile verifier (Android)](https://sandbox-rc.sunbird.org/downloads/verifier-mobile.apk) | Model B, steps 3.4 to 3.6, on the same phone as the wallet                  |
-| [Sandbox guide](https://sandbox-rc.sunbird.org/sandbox/)                                 | The demo password for the synthetic citizens below, and the same steps in English, French, Portuguese and Spanish |
+| Link                                                                                      | Use it for                                                                                                        |
+| ----------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| [Citizen wallet (Android)](https://sandbox-rc.sunbird.org/downloads/wallet.apk)           | Install on your phone before step 1.1                                                                             |
+| [Web verifier](https://sandbox-rc.sunbird.org/verifier/?age=18)                           | Model A, steps 3.1 to 3.3, on your laptop                                                                         |
+| [Mobile verifier (Android)](https://sandbox-rc.sunbird.org/downloads/verifier-mobile.apk) | Model B, steps 3.4 to 3.6, on the same phone as the wallet                                                        |
+| [Sandbox guide](https://sandbox-rc.sunbird.org/sandbox/)                                  | The demo password for the synthetic citizens below, and the same steps in English, French, Portuguese and Spanish |
 
 **Synthetic citizens**
 
@@ -340,15 +340,15 @@ Sign in to the wallet with one of these usernames and the demo password shown on
 For a guided half-day walkthrough with your team, contact the Centre for Open Societal Systems (COSS) at [info@coss.org.in](mailto:info@coss.org.in?subject=Sunbird%20RC%20Age%20Assurance%20Reference%20Solution%3A%20sandbox%20access%20and%20guided%20walkthrough\&body=Hello%20COSS%20team%2C%0A%0AWe%20would%20like%20access%20to%20the%20Sunbird%20RC%20Age%20Assurance%20sandbox%20and%20a%20guided%20walkthrough%20for%20our%20team.%0A%0ACountry%3A%0AOrganisation%3A%0ARole%3A%0ATeam%20members%20joining%3A%0APreferred%20dates%3A%0A%0AThank%20you.). To run the same sandbox on your own infrastructure, follow the [deployment and demo guide](https://github.com/Sunbird-RC/sunbird-rc-reference-implementations/blob/main/docs/deployment-and-demos.md).
 {% endhint %}
 
-### How to use the sandbox
+##### How to use the sandbox
 
 The sandbox follows the three parties of the ecosystem above, numbered the same way as Roles 1 to 3. You act as the citizen and watch each party respond. Each step uses the result of the one before, so go in order. Before you start, install the [citizen wallet](https://sandbox-rc.sunbird.org/downloads/wallet.apk) on your phone.
 
-### Stage 1 · Issuer: issue the credential
+##### Stage 1 · Issuer: issue the credential
 
 {% stepper %}
 {% step %}
-#### Choose a citizen from the registry
+##### Choose a citizen from the registry
 
 * **Ready for you:** a Sunbird RC registry seeded with synthetic citizens of different ages, each with a verified date of birth and a synthetic National ID sign-in.
 * **You do:** pick a citizen from the sandbox list. No new records are needed.
@@ -356,7 +356,7 @@ The sandbox follows the three parties of the ecosystem above, numbered the same 
 {% endstep %}
 
 {% step %}
-#### Issue the age credential
+##### Issue the age credential
 
 * **Ready for you:** a Sunbird RC issuer with a did:web[^16] identity and an age credential schema, issuing over OpenID4VCI and signing with the issuer's keys.
 * **You do:** in the citizen wallet, choose the National Identity Authority and sign in as your citizen. The credential is issued straight to the wallet; there is no QR code to scan.
@@ -364,11 +364,11 @@ The sandbox follows the three parties of the ecosystem above, numbered the same 
 {% endstep %}
 {% endstepper %}
 
-### Stage 2 · Citizen & wallet: hold the credential
+##### Stage 2 · Citizen & wallet: hold the credential
 
 {% stepper %}
 {% step %}
-#### Review and store the credential
+##### Review and store the credential
 
 * **Ready for you:** the citizen wallet, an open-source Paradym wallet customised for Sunbird RC, standing in for a wallet the government provides.
 * **You do:** review the credential and accept it into the wallet.
@@ -376,7 +376,7 @@ The sandbox follows the three parties of the ecosystem above, numbered the same 
 {% endstep %}
 {% endstepper %}
 
-### Stage 3 · Verifier: validate and grant access
+##### Stage 3 · Verifier: validate and grant access
 
 Try both verification models: A (steps 3.1 to 3.3) and B (steps 3.4 to 3.6). Each uses the Sunbird RC verifier over OpenID4VP.
 
@@ -384,21 +384,21 @@ Try both verification models: A (steps 3.1 to 3.3) and B (steps 3.4 to 3.6). Eac
 
 {% stepper %}
 {% step %}
-#### Verifier requests proof of age
+##### Verifier requests proof of age
 
 * **You do:** open the web verifier on your laptop and press "Start age check".
 * **Look for:** the threshold requested and the presentation QR.
 {% endstep %}
 
 {% step %}
-#### Citizen consents or declines
+##### Citizen consents or declines
 
 * **You do:** scan the QR with the wallet. The wallet shows who is asking, what will be shared and what stays private. Consent to share, or decline.
 * **Look for:** only the requested threshold is offered. Name and DoB stay in the wallet.
 {% endstep %}
 
 {% step %}
-#### Verifier validates and decides
+##### Verifier validates and decides
 
 * **You do:** watch the result appear on the website.
 * **Look for:** "Approved" or "Denied" at the verifier. Name and DoB never reach it.
@@ -409,21 +409,21 @@ Try both verification models: A (steps 3.1 to 3.3) and B (steps 3.4 to 3.6). Eac
 
 {% stepper %}
 {% step %}
-#### App requests proof of age
+##### App requests proof of age
 
 * **You do:** open the mobile verifier app on the phone that holds the wallet and start an age check.
 * **Look for:** the wallet opens directly through a deep link; there is no QR code.
 {% endstep %}
 
 {% step %}
-#### Citizen consents or declines
+##### Citizen consents or declines
 
 * **You do:** review who is asking and what will be shared, then consent or decline.
 * **Look for:** only the requested threshold is offered. Name and DoB stay in the wallet.
 {% endstep %}
 
 {% step %}
-#### App validates and decides
+##### App validates and decides
 
 * **You do:** return to the app and watch the result appear.
 * **Look for:** "Approved" or "Denied" in the app. Name and DoB never reach it.
@@ -436,7 +436,7 @@ To try another case, return to 1.1, pick a different citizen (for example, one a
 To switch citizen, first remove the previous age card from the wallet: the wallet shares the first matching card without asking. If Android asks which app to open, choose **Sunbird Wallet (Preview)**.
 {% endhint %}
 
-## 5 · Reusable components
+## Reusable components
 
 Everything in the sandbox is open source and can be reused as it is, adapted, or replaced by a component your country already has.
 
@@ -453,13 +453,13 @@ Everything in the sandbox is open source and can be reused as it is, adapted, or
 
 <a href="https://rc.sunbird.org/use/getting-started" class="button primary" data-icon="book">Getting started</a> <a href="https://github.com/Sunbird-RC/sunbird-rc-reference-implementations" class="button secondary" data-icon="github">Reference implementation on GitHub</a>
 
-## 6 · Implementation roadmap: from PoC to pilot to national scale
+## Implementation roadmap
 
 Adoption is progressive: each phase proves the next is ready. The same open-source components run locally for a PoC and scale to production for the pilot and national rollout.
 
 {% stepper %}
 {% step %}
-### Phase 1 · Proof of concept
+##### Phase 1 · Proof of concept
 
 |                               |                                                                                                                                                                                                                                              |
 | ----------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -471,7 +471,7 @@ Adoption is progressive: each phase proves the next is ready. The same open-sour
 {% endstep %}
 
 {% step %}
-### Phase 2 · Pilot
+##### Phase 2 · Pilot
 
 |                               |                                                                                                                                                                                                                                                                     |
 | ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -483,7 +483,7 @@ Adoption is progressive: each phase proves the next is ready. The same open-sour
 {% endstep %}
 
 {% step %}
-### Phase 3 · National scale
+##### Phase 3 · National scale
 
 |                               |                                                                                                                                                                                                                                                                       |
 | ----------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -501,7 +501,7 @@ Adoption is progressive: each phase proves the next is ready. The same open-sour
 
 Questions? Contact us on the [community forum](https://rc.sunbird.org/engage/discussions) or by [email](mailto:info@coss.org.in?subject=Sunbird%20RC%20Age%20Assurance%20Reference%20Solution%3A%20implementation%20support\&body=Hello%20COSS%20team%2C%0A%0AWe%20are%20exploring%20the%20Sunbird%20RC%20Age%20Assurance%20Reference%20Solution%20and%20would%20like%20implementation%20support.%0A%0ACountry%3A%0AOrganisation%3A%0ARole%3A%0ACurrent%20phase%20%28exploring%2C%20proof%20of%20concept%2C%20pilot%20or%20national%20scale%29%3A%0AAuthoritative%20date%20of%20birth%20source%3A%0AWhat%20we%20need%20help%20with%3A%0A%0AThank%20you.) for implementation support.
 
-## 7 · Reference: Brazil proof of concept
+## Reference: Brazil proof of concept
 
 Brazil has run an age verification proof of concept on its national identity infrastructure, using the open-source components described here. It shows how issuer, wallet and verifiers come together in practice.
 
