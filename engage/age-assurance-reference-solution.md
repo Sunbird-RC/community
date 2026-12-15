@@ -296,7 +296,7 @@ Accessing gaming, restricted content or apps.
 
 ##### Experience it yourself
 
-The same journey as the video, hands-on, on the Sunbird RC age verification reference implementation. Everything is already set up (a registry with synthetic citizens, a government issuer, a citizen wallet and two verifiers); nothing needs to be created. It follows the same three parties (issuer, citizen and wallet, verifier), and each step hands over to the next, so you move through them in order. Allow about 30 minutes, with a laptop browser and a smartphone.
+The same journey as the video, hands-on, on the Sunbird RC age verification reference implementation. Everything is already set up (a registry with synthetic citizens, a government issuer, a citizen wallet and three verifiers); nothing needs to be created. It follows the same three parties (issuer, citizen and wallet, verifier), and each step hands over to the next, so you move through them in order. Allow about 30 minutes, with a laptop browser and a smartphone.
 
 * **Who should join:** policy lead, registry owner, IT or architecture lead, and one verifier representative.
 * **What you need:** a laptop and an Android phone. No accounts to create: you sign in as a synthetic citizen the sandbox provides.
@@ -311,6 +311,7 @@ The same journey as the video, hands-on, on the Sunbird RC age verification refe
 | Citizen wallet   | Open-source Paradym wallet customised for Sunbird RC                                        | [vendor/paradym-wallet](https://github.com/Sunbird-RC/sunbird-rc-reference-implementations/tree/main/vendor/paradym-wallet)       |
 | Web verifier     | A website that checks age across devices with a QR code, over OpenID4VP                     | [services/verifier-web](https://github.com/Sunbird-RC/sunbird-rc-reference-implementations/tree/main/services/verifier-web)       |
 | Mobile verifier  | A mobile app that checks age on the same device, opening the wallet with a deep link        | [services/verifier-mobile](https://github.com/Sunbird-RC/sunbird-rc-reference-implementations/tree/main/services/verifier-mobile) |
+| Age applications | Three demo services: an e-commerce checkout (21+), a retail counter (16+) and a social media sign-up (18+). Each asks for one age answer and nothing else | Coming soon |
 
 **Sandbox links**
 
@@ -319,6 +320,7 @@ The same journey as the video, hands-on, on the Sunbird RC age verification refe
 | [Citizen wallet (Android)](https://sandbox-rc.sunbird.org/downloads/wallet.apk)           | Install on your phone before step 1.1                                                                             |
 | [Web verifier](https://sandbox-rc.sunbird.org/verifier/?age=18)                           | Model A, steps 3.1 to 3.3, on your laptop                                                                         |
 | [Mobile verifier (Android)](https://sandbox-rc.sunbird.org/downloads/verifier-mobile.apk) | Model B, steps 3.4 to 3.6, on the same phone as the wallet                                                        |
+| [Age applications](https://sandbox-rc.sunbird.org/age-apps/)                              | The three use cases above, on your laptop. Uses the **Proof of Age** card: in the wallet, choose National Identity Authority, then Proof of Age |
 | [Sandbox guide](https://sandbox-rc.sunbird.org/sandbox/)                                  | The demo password for the synthetic citizens below, and the same steps in English, French, Portuguese and Spanish |
 
 **Synthetic citizens**
