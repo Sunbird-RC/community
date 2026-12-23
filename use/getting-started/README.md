@@ -23,7 +23,7 @@ Before you start, install the [Pre-requisites](developer-setup.md) for your path
 
 * [Creating Your Own Schemas](../developer-guide/schema-setup/creating-your-own-schemas.md)
 * [Registry API reference](https://rc.sunbird.org/registry/api-reference/registry/using-the-apis)
-* [Core Capabilities](../../learn/readme/core-capabilities.md)
+* [Core Capabilities](../../learn/readme-1/core-capabilities.md)
 {% endtab %}
 
 {% tab title="Credentials only" %}
@@ -55,7 +55,7 @@ Before you start, install the [Pre-requisites](developer-setup.md) for your path
 For a Kubernetes deployment, see [Helm Setup](installation/helm-setup.md) and the **Helm** tab of [Credentialling Services setup](installation/credentialling-services-setup-dev-docker-helm.md).
 
 {% hint style="warning" %}
-The production deployment guides are being reviewed for v2.1.0. Check with the community on [GitHub Discussions](https://github.com/orgs/Sunbird-RC/discussions) before deploying to production.
+The production deployment guides are being reviewed for v2.2.0. Check with the community on [GitHub Discussions](https://github.com/orgs/Sunbird-RC/discussions) before deploying to production.
 {% endhint %}
 
 ## Already running Sunbird RC?

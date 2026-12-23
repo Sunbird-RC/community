@@ -11,4 +11,3 @@
 {% content-ref url="leveraging-existing-data-stores-directories.md" %}
 [leveraging-existing-data-stores-directories.md](leveraging-existing-data-stores-directories.md)
 {% endcontent-ref %}
-

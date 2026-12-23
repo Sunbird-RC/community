@@ -455,6 +455,75 @@ Everything in the sandbox is open source and can be reused as it is, adapted, or
 
 <a href="https://rc.sunbird.org/use/getting-started" class="button primary" data-icon="book">Getting started</a> <a href="https://github.com/Sunbird-RC/sunbird-rc-reference-implementations" class="button secondary" data-icon="github">Reference implementation on GitHub</a>
 
+## Implementation roadmap
+
+Adoption is progressive: each phase proves the next is ready. The same open-source components run locally for a PoC and scale to production for the pilot and national rollout.
+
+{% stepper %}
+{% step %}
+##### Phase 1 · Proof of concept
+
+|                               |                                                                                                                                                                                                                                              |
+| ----------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Objective**                 | Prove the flow end to end with a small, controlled setup.                                                                                                                                                                                    |
+| **Scope**                     | One issuer, synthetic or test data, one or two verifiers.                                                                                                                                                                                    |
+| **Key activities**            | Identify the authoritative DoB source. Confirm the government issuer. Choose the credential type and the wallet options offered to citizens. Select one or two verifiers to take part. Watch the video and run the full flow in the sandbox. |
+| **Deployment considerations** | Local testing on the Sunbird RC reference stack with Docker Compose[^17] (provided). PKI with test keys and certificates for issuer signing.                                                                                                 |
+| **Expected outcome**          | A working flow your team has seen and run, and decisions on source, issuer, credential type and wallet.                                                                                                                                      |
+{% endstep %}
+
+{% step %}
+##### Phase 2 · Pilot
+
+|                               |                                                                                                                                                                                                                                                                     |
+| ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Objective**                 | Real citizens and services, in a limited region or sector.                                                                                                                                                                                                          |
+| **Scope**                     | A citizen group, verifiers in priority sectors, and VaaS for MSMEs.                                                                                                                                                                                                 |
+| **Key activities**            | Onboard verifiers in priority sectors. Appoint VaaS providers for MSMEs: industry bodies, NGOs, third sector or private partners. Test with government IT partners, verifiers and a citizen group.                                                                  |
+| **Deployment considerations** | Production cloud: Sunbird RC on Kubernetes[^18] with Helm[^19] charts for AWS, Azure or GCP. Security: PKI for issuer keys and certificates, TLS[^20], key management (hardware security module (HSM[^21]) or cloud key management service (KMS[^22])), encryption. |
+| **Expected outcome**          | Evidence from real use, verifiers and VaaS providers ready to scale, and the operating model proven.                                                                                                                                                                |
+{% endstep %}
+
+{% step %}
+##### Phase 3 · National scale
+
+|                               |                                                                                                                                                                                                                                                                       |
+| ----------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Objective**                 | Open to all citizens and services.                                                                                                                                                                                                                                    |
+| **Scope**                     | Every citizen who wants a credential, all regulated sectors, VaaS nationwide.                                                                                                                                                                                         |
+| **Key activities**            | Scale infrastructure, monitoring and recovery. Open verifier onboarding to all regulated sectors. Expand VaaS for MSMEs nationwide. Publish verifier onboarding and compliance rules. Go live.                                                                        |
+| **Deployment considerations** | Security: national PKI trust chain, key rotation and revocation, HSM-backed keys. Scaling: multi-instance, load balancing, database replication. Monitoring: logging, metrics, alerting, incident response. Disaster recovery: backup, failover, business continuity. |
+| **Expected outcome**          | Privacy-preserving age assurance available nationwide, online and in person.                                                                                                                                                                                          |
+{% endstep %}
+{% endstepper %}
+
+{% hint style="warning" %}
+**On issuance:** only authorised government entities should issue credentials, using your country's authoritative identity source. Self-declared or unverified data undermines the integrity of the whole ecosystem.
+{% endhint %}
+
+Questions? Contact us on the [community forum](https://rc.sunbird.org/engage/discussions) or by [email](mailto:info@coss.org.in?subject=Sunbird%20RC%20Age%20Assurance%20Reference%20Solution%3A%20implementation%20support\&body=Hello%20COSS%20team%2C%0A%0AWe%20are%20exploring%20the%20Sunbird%20RC%20Age%20Assurance%20Reference%20Solution%20and%20would%20like%20implementation%20support.%0A%0ACountry%3A%0AOrganisation%3A%0ARole%3A%0ACurrent%20phase%20%28exploring%2C%20proof%20of%20concept%2C%20pilot%20or%20national%20scale%29%3A%0AAuthoritative%20date%20of%20birth%20source%3A%0AWhat%20we%20need%20help%20with%3A%0A%0AThank%20you.) for implementation support.
+
+## Reference: Brazil PoC
+
+Brazil has run an age verification proof of concept on its national identity infrastructure, using the open-source components described here. It shows how issuer, wallet and verifiers come together in practice.
+
+| Role                     | In Brazil                                                                              |
+| ------------------------ | -------------------------------------------------------------------------------------- |
+| **Registry**             | CPF (citizen ID with DoB): 200M+ citizens                                              |
+| **Issuer**               | MGI (Ministry of Management and Innovation in Public Services)                         |
+| **Wallet**               | Gov.BR (super-app)                                                                     |
+| **Verification service** | Dataprev (federal state-owned IT company) in the PoC; third-sector organisations later |
+
+**Resources**
+
+* Open standards for issuance and presentation (OpenID4VCI / OpenID4VP)
+* Sunbird RC (DPG[^23]) for registry, issuance and verification, with an open-source wallet
+* [GitHub repository](https://github.com/Sunbird-RC/sunbird-rc-reference-implementations)
+* [Privacy-preserving age verification: technical write-up](https://github.com/Sunbird-RC/sunbird-rc-reference-implementations/blob/main/docs/showcase/use-cases/age-verification.md)
+* [Age verification test evidence](https://github.com/Sunbird-RC/sunbird-rc-reference-implementations/tree/main/docs/evidence/01-age)
+
+<p align="center"><em>Built with Sunbird RC · Open source · Proof of concept in Brazil · Ready for global adoption</em></p>
+
 [^1]: A digitally signed statement, such as "over 18", that a verifier can check without contacting the issuer.
 
 [^2]: The app where the citizen stores credentials and approves each request to share.
@@ -486,3 +555,17 @@ Everything in the sandbox is open source and can be reused as it is, adapted, or
 [^15]: Proof of concept: a small, controlled trial that proves the flow works.
 
 [^16]: A type of DID that publishes the issuer's identifier and keys on its own website.
+
+[^17]: A tool to run all the services on a single machine, used for local testing.
+
+[^18]: A platform that runs and scales the services in production.
+
+[^19]: Ready-made packages for installing the services on Kubernetes.
+
+[^20]: The encryption that protects data travelling over the internet (the "https" in web addresses).
+
+[^21]: Hardware security module: tamper-resistant hardware that protects signing keys.
+
+[^22]: Key management service: a cloud service that stores and protects signing keys.
+
+[^23]: Digital Public Good: open-source software that countries can adopt freely. Sunbird RC is one.

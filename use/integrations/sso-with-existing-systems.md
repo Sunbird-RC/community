@@ -25,4 +25,3 @@
 {% content-ref url="digilocker-meripehchaan-sso.md" %}
 [digilocker-meripehchaan-sso.md](digilocker-meripehchaan-sso.md)
 {% endcontent-ref %}
-

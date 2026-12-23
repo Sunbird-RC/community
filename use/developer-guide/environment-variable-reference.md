@@ -1,12 +1,16 @@
 # Environment Variable Reference
 
-The Registry exposes its behavior almost entirely through environment variables. This is the full property reference — kept separate from the [Configuration Reference](configuration-reference.md), which covers the frontend/proxy/audit/notification/view-template config _files_ rather than registry-core env vars.
+The Registry exposes its behavior almost entirely through environment variables. This is the full property reference — kept separate from the [Configuration Reference](https://rc.sunbird.org/use/developer-guide/configuration-reference), which covers the frontend/proxy/audit/notification/view-template config _files_ rather than registry-core env vars.
+
+{% hint style="info" %}
+The variables of the credentialling services (identity, credential-schema, credentials, oid4vc) are in Credentialling services at the end of this page. They are the defaults of v2.2.0. The Registry variables below did not change in v2.2.0.
+{% endhint %}
 
 {% hint style="warning" %}
 The **Certificate Api service** and **Certificate signer service** sections below still document `certificate-api` and `certificate-signer` by name. These services no longer exist in the current `services/` directory — certificate generation has moved into the core registry. Treat those env vars as historical until confirmed against the current signing/certificate implementation.
 {% endhint %}
 
-## Registry
+### Registry
 
 | Property                                                                                                                                 | Description                                                                                                                   |
 | ---------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
@@ -103,27 +107,27 @@ The **Certificate Api service** and **Certificate signer service** sections belo
 | `swagger_enabled`                                                                                                                        | default `true` — enable/disable Swagger                                                                                       |
 | `swagger_title` / `swagger_description` / `swagger_version`                                                                              | custom Swagger metadata                                                                                                       |
 
-## Claims Service
+### Claims Service
 
 | Property        | Description                                                     |
 | --------------- | --------------------------------------------------------------- |
 | `sunbirdrc_url` | URL (host + port) the claims service uses to reach the registry |
 
-## Certificate Api Service
+### Certificate Api Service
 
 | Property                 | Description                                                                               |
 | ------------------------ | ----------------------------------------------------------------------------------------- |
 | `QR_TYPE`                | `W3C-VC`, `URL-W3C-VC` (VC sent as a URL), or `URL` (QR contains only entity name + osid) |
 | `CERTIFICATE_DOMAIN_URL` | base URL used when `QR_TYPE` is `URL`                                                     |
 
-## Certificate Signer Service
+### Certificate Signer Service
 
 | Property             | Description                                               |
 | -------------------- | --------------------------------------------------------- |
 | `CACHE_CONTEXT_URLS` | context URLs to pre-cache, avoiding runtime network calls |
 | `CONFIG_BASE_PATH`   | path to the `config.json` holding the signing keys        |
 
-## Notification Service
+### Notification Service
 
 | Property                  | Description                                  |
 | ------------------------- | -------------------------------------------- |
@@ -132,11 +136,11 @@ The **Certificate Api service** and **Certificate signer service** sections belo
 | `ENABLE_SMS`              | enable sending SMS                           |
 | `TRACK_NOTIFICATIONS`     | track sent notifications for later retrieval |
 
-## Metrics Service
+### Metrics Service
 
 <table data-search="false"><thead><tr><th>Property</th><th>Description</th></tr></thead><tbody><tr><td><code>CLICK_HOUSE_URL</code></td><td>Clickhouse URL + port</td></tr><tr><td><code>CLICKHOUSE_DATABASE</code></td><td>database name events are stored in</td></tr><tr><td><code>KAFKA_BOOTSTRAP_SERVERS</code></td><td>Kafka URL + port</td></tr><tr><td><code>KAFKA_METRICS_TOPIC</code></td><td>topic the registry publishes events to</td></tr><tr><td><code>DATABASE_PROVIDER_NAME</code></td><td>e.g. <code>clickhouse</code></td></tr><tr><td><code>REDIS_URL</code></td><td>Redis host</td></tr><tr><td><code>CRON_ENABLE</code></td><td>run the aggregation cron job</td></tr><tr><td><code>SCHEDULE_INTERVAL</code></td><td>days between cron runs</td></tr><tr><td><code>SCHEDULE_TIME</code></td><td>time (GMT) to run the cron job</td></tr></tbody></table>
 
-## Bulk Issuance Service
+### Bulk Issuance Service
 
 | Property                                                                                    | Description         |
 | ------------------------------------------------------------------------------------------- | ------------------- |
@@ -144,11 +148,11 @@ The **Certificate Api service** and **Certificate signer service** sections belo
 | `DATABASE_HOST` / `DATABASE_PORT` / `DATABASE_USER` / `DATABASE_PASSWORD` / `DATABASE_NAME` | database connection |
 | `KEYCLOAK_PUBLIC_KEY` / `KEYCLOAK_URL` / `KEYCLOAK_REALM`                                   | Keycloak connection |
 
-## Digilocker Certificate API
+### Digilocker Certificate API
 
 <table data-search="false"><thead><tr><th>Property</th><th>Description</th></tr></thead><tbody><tr><td><code>DIGILOCKER_HMAC_AUTHKEY</code></td><td>random string used to verify the request HMAC — this is DigiLocker's API key</td></tr><tr><td><code>DIGILOCKER_AUTH_KEYNAME</code></td><td>header name to read the HMAC from (default <code>x-digilocker-hmac</code>)</td></tr><tr><td><code>DIGILOCKER_DOC_ID_PREFIX</code></td><td>document prefix sent in the response, mapping to the correct DigiLocker document (varies per issuer)</td></tr><tr><td><code>KEYCLOAK_TOKEN_URL</code></td><td>Keycloak connection URL</td></tr><tr><td><code>KEYCLOAK_CLIENT_SECRET</code></td><td>secret for the admin client</td></tr><tr><td><code>KEYCLOAK_CLIENT_ID</code></td><td>admin client id</td></tr><tr><td><code>REGISTRY_URL</code></td><td>registry URL</td></tr></tbody></table>
 
-## Encryption Service
+### Encryption Service
 
 Enable via `.env`: `ENCRYPTION_ENABLED=true`
 
@@ -160,9 +164,9 @@ Enable via `.env`: `ENCRYPTION_ENABLED=true`
 | `spring.flyway.baseline-on-migrate`           | boolean — handle migration versioning                           |
 | masterDataProvider                            | `org.egov.enc.masterdata.provider.WebServiceMasterDataProvider` |
 
-## ID Gen Service
+### ID Gen Service
 
-Enable via `.env`: `IDGEN_ENABLED=true`. Also see `uniqueIdentifierFields` in [Schema Configuration](schema-setup/schema-configuration.md).
+Enable via `.env`: `IDGEN_ENABLED=true`. Also see `uniqueIdentifierFields` in [Schema Configuration](https://rc.sunbird.org/use/developer-guide/schema-setup/schema-configuration).
 
 | Property                            | Description                                                    |
 | ----------------------------------- | -------------------------------------------------------------- |
@@ -170,3 +174,137 @@ Enable via `.env`: `IDGEN_ENABLED=true`. Also see `uniqueIdentifierFields` in [S
 | `spring.flyway.baseline-on-migrate` | boolean — migration versioning                                 |
 | `idformat.from.mdms`                | boolean — fetch id format from MDMS                            |
 | masterDataProvider                  | `org.egov.id.masterdata.provider.WebServiceMasterDataProvider` |
+
+### Credentialling services
+
+Defaults are taken from the code of the `v2.2.0` release. "Compose" says whether the root `docker-compose.yml` passes the variable to the container. A variable that compose does not pass has no effect in that deployment until you add it to the service's `environment:` block.
+
+#### Identity service
+
+Port `3332`.
+
+| Variable                                                    | Default                               | Compose | Description                                                                                                                                                    |
+| ----------------------------------------------------------- | ------------------------------------- | ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `DATABASE_URL`                                              | none                                  | yes     | PostgreSQL connection string                                                                                                                                   |
+| `PORT`                                                      | `3332`                                | no      | HTTP port                                                                                                                                                      |
+| `KEY_PROVIDER`                                              | `vault-kv`                            | yes     | `vault-kv`, `vault-transit`, `azure-keyvault` or `custom`. Any other value stops the service at startup.                                                       |
+| `REQUIRED_KEY_ALGORITHMS`                                   | `Ed25519,P-256`                       | yes     | Algorithms the provider must support. The service does not start if it supports fewer. Allowed values come from the provider code (`Ed25519`, `P-256`, `RSA`). |
+| `ENFORCE_KEY_AUTHORITY`                                     | `false`                               | yes     | `true` refuses a signing request whose token authority differs from the authority stored with the key.                                                         |
+| `AUTHORITY_CLAIM`                                           | `authority`                           | yes     | Token claim that carries the caller's authority. A string, or a one-item array.                                                                                |
+| `VAULT_BASE_URL`                                            | none                                  | yes     | Vault API address, e.g. `http://vault:8200/v1/`. Required for `vault-transit`.                                                                                 |
+| `VAULT_TOKEN`                                               | none                                  | yes     | Vault token. Required for `vault-transit`.                                                                                                                     |
+| `VAULT_ROOT_PATH`                                           | `secret` (when unset)                 | yes     | KV mount for `vault-kv`: a mount name or a URL ending in the mount                                                                                             |
+| `VAULT_TIMEOUT`                                             | `5000`                                | yes     | Vault API timeout, ms                                                                                                                                          |
+| `VAULT_PROXY`                                               | `false`                               | yes     | `true` to use the proxy settings of the environment                                                                                                            |
+| `VAULT_TRANSIT_MOUNT`                                       | `transit`                             | yes     | Transit engine mount, for `vault-transit`                                                                                                                      |
+| `KEY_PROVIDER_URL`                                          | none                                  | yes     | Key Vault URL (https), for `azure-keyvault`                                                                                                                    |
+| `KEY_PROTECTION`                                            | `hsm`                                 | yes     | `hsm` or `software`, for `azure-keyvault`. Managed HSM supports `hsm` only.                                                                                    |
+| `KEY_PROVIDER_AUTH_METHOD`                                  | none                                  | yes     | `client-secret` or `managed-identity`. Required for `azure-keyvault`.                                                                                          |
+| `AZURE_TENANT_ID`, `AZURE_CLIENT_ID`, `AZURE_CLIENT_SECRET` | none                                  | yes     | Required for `client-secret`. With `managed-identity`, `AZURE_CLIENT_ID` is optional and selects a user-assigned identity.                                     |
+| `KEY_PROVIDER_MODULE`                                       | none                                  | yes     | Absolute path of a JavaScript file that exports `createProvider(env)`. Required for `custom`.                                                                  |
+| `SIGNING_ALGORITHM`                                         | none (acts as `Ed25519Signature2020`) | yes     | Default key type of new DIDs. See the table below.                                                                                                             |
+| `WEB_DID_BASE_URL`                                          | none                                  | yes     | Base URL for `did:web` identifiers                                                                                                                             |
+| `ENABLE_AUTH`                                               | unset = on                            | yes     | `false` turns authentication off                                                                                                                               |
+| `JWKS_URI`                                                  | none                                  | yes     | Key set used to verify bearer tokens                                                                                                                           |
+
+`VAULT_ADDR`, `VAULT_ADDRESS` and `VAULT_API_ADDR` appear in the compose file for the Vault container. `identity-service` does not read them.
+
+| `SIGNING_ALGORITHM`           | Default key type             |
+| ----------------------------- | ---------------------------- |
+| unset, `Ed25519Signature2020` | `Ed25519VerificationKey2020` |
+| `Ed25519Signature2018`        | `Ed25519VerificationKey2018` |
+| `eddsa-rdfc-2022`             | `Multikey` (Ed25519)         |
+| `JsonWebSignature2020`        | `JsonWebKey2020` (P-256)     |
+| `RsaSignature2018`            | `RsaVerificationKey2018`     |
+
+#### Credential schema service
+
+Port `3333`.
+
+| Variable                | Default    | Compose | Description                                                                 |
+| ----------------------- | ---------- | ------- | --------------------------------------------------------------------------- |
+| `DATABASE_URL`          | none       | yes     | PostgreSQL connection string                                                |
+| `IDENTITY_BASE_URL`     | none       | yes     | identity-service base URL                                                   |
+| `PORT`                  | `3333`     | no      | HTTP port                                                                   |
+| `RESOLVABLE_SCHEMA_IDS` | `false`    | yes     | `true` stores a keyless DID document for each schema id so that it resolves |
+| `ENABLE_AUTH`           | unset = on | yes     | `false` turns authentication off                                            |
+| `JWKS_URI`              | none       | yes     | Key set used to verify bearer tokens                                        |
+
+#### Credentials service
+
+Port `3000`. Docker image `sunbird-rc-credentials-service`. Compose service name `credential`.
+
+| Variable                         | Default                                                                    | Compose | Description                                                                                                              |
+| -------------------------------- | -------------------------------------------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------ |
+| `DATABASE_URL`                   | required                                                                   | yes     | PostgreSQL connection string                                                                                             |
+| `IDENTITY_BASE_URL`              | required                                                                   | yes     | identity-service base URL                                                                                                |
+| `SCHEMA_BASE_URL`                | required                                                                   | yes     | credential-schema base URL                                                                                               |
+| `PORT`                           | `3000`                                                                     | no      | HTTP port                                                                                                                |
+| `CREDENTIAL_SERVICE_BASE_URL`    | none                                                                       | yes     | Base URL of this service. Used in QR code verify links and as the fallback for the public URL.                           |
+| `CREDENTIAL_SERVICE_PUBLIC_URL`  | none                                                                       | yes     | Public HTTPS base URL for external verifiers. Sets the W3C list address and the SD-JWT `status.status_list.uri`.         |
+| `QR_TYPE`                        | link                                                                       | yes     | `W3C_VC` puts the whole credential in the QR code. Anything else puts a link to `/credentials/:id/verify`.               |
+| `STATUS_LIST_ENABLED`            | `false`                                                                    | yes     | Add a status entry when issuing and check it when verifying                                                              |
+| `STATUS_SUSPENSION_ENABLED`      | `true`                                                                     | yes     | Give every new credential a suspension entry. Only has an effect when `STATUS_LIST_ENABLED=true`.                        |
+| `STATUS_LIST_CREDENTIAL_VERSION` | none                                                                       | no      | `2.0` converts a VC 1.1 JSON-LD request to VC 2.0 when status lists are on. Unset, such a request is refused with a 400. |
+| `STATUS_LIST_BASE_URL`           | `<CREDENTIAL_SERVICE_PUBLIC_URL>/credentials/status-list` when that is set | yes     | Where W3C status lists are published                                                                                     |
+| `STATUS_LIST_LENGTH`             | `131072`                                                                   | no      | Positions per new list                                                                                                   |
+| `STATUS_LIST_MIN_LENGTH`         | `131072`                                                                   | no      | Shortest Bitstring list a verifier accepts                                                                               |
+| `STATUS_LIST_FILL_LIMIT`         | `0.5`                                                                      | no      | Fraction of a list handed out before a new list starts                                                                   |
+| `STATUS_LIST_TTL`                | `300`                                                                      | yes     | Seconds a verifier may cache a list                                                                                      |
+| `STATUS_TRUSTED_ISSUERS`         | none                                                                       | yes     | Comma-separated DIDs trusted to publish a status list for another issuer's credentials                                   |
+| `STATUS_SYNC_INTERVAL_MS`        | `60000`                                                                    | no      | How often pending revocations and suspensions are applied. `0` turns the worker off.                                     |
+| `STATUS_SYNC_ALERT_AFTER_MS`     | `900000`                                                                   | no      | A change waiting longer than this raises `STATUS_SYNC_ALERT`                                                             |
+| `STATUS_RECONCILE_INTERVAL_MS`   | `21600000`                                                                 | no      | How often the full database-to-list comparison runs. `0` turns it off.                                                   |
+| `ALLOW_UNCHECKED_STATUS`         | `false`                                                                    | yes     | `true` accepts credentials whose declared status could not be checked                                                    |
+| `VERIFY_CLOCK_SKEW_SECONDS`      | `300`                                                                      | no      | Allowed clock difference when checking validity dates                                                                    |
+| `RESOLVABLE_CREDENTIAL_IDS`      | `false`                                                                    | yes     | `true` stores a keyless DID document for credential and status list ids so that they resolve                             |
+
+`ENABLE_AUTH` and `JWKS_URI` are passed by the compose file but this service does not read them.
+
+#### OID4VC service
+
+Port `3400`. Optional: Compose profile `oid4vc`. The compose file passes only the variables marked yes.
+
+| Variable                                                                                                                                                                                             | Default                                                 | Compose                         | Description                                                                                                                                                                |
+| ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------- | ------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `PORT`                                                                                                                                                                                               | `3400`                                                  | yes                             | HTTP port                                                                                                                                                                  |
+| `PUBLIC_URL`                                                                                                                                                                                         | `http://localhost:3400`                                 | yes, as `OID4VC_PUBLIC_URL`     | Externally reachable HTTPS URL in production. Used as `iss` and `aud` in tokens and request objects.                                                                       |
+| `INTERNAL_URL`                                                                                                                                                                                       | `PUBLIC_URL`                                            | yes, as `OID4VC_INTERNAL_URL`   | In-network address identity-service uses to fetch this service's `ldp_vc` contexts                                                                                         |
+| `CREDENTIAL_SERVICE_BASE_URL`                                                                                                                                                                        | `http://localhost:3000`                                 | yes                             | credentials-service                                                                                                                                                        |
+| `IDENTITY_BASE_URL`                                                                                                                                                                                  | `http://localhost:3332`                                 | yes                             | identity-service                                                                                                                                                           |
+| `SCHEMA_BASE_URL`                                                                                                                                                                                    | `http://localhost:3333`                                 | yes                             | credential-schema                                                                                                                                                          |
+| `SESSION_STORE`                                                                                                                                                                                      | `memory`                                                | yes, as `OID4VC_SESSION_STORE`  | `redis` is required for more than one replica                                                                                                                              |
+| `REDIS_URL`                                                                                                                                                                                          | `redis://localhost:6379`                                | yes, as `OID4VC_REDIS_URL`      | Used when `SESSION_STORE=redis`                                                                                                                                            |
+| `ISSUER_DID`                                                                                                                                                                                         | none (a DID is created at start)                        | yes, as `OID4VC_ISSUER_DID`     | Issuer for schemas with no `author`. Set it in production.                                                                                                                 |
+| `OID4VP_ENABLED`                                                                                                                                                                                     | `true`                                                  | yes                             | `false` turns off the `/vp/*` routes                                                                                                                                       |
+| `DRAFT13_COMPAT_MODE`                                                                                                                                                                                | `false`                                                 | yes, as `OID4VC_DRAFT13_COMPAT` | Emit OID4VCI draft-13 shapes                                                                                                                                               |
+| `OID4VP_SIGN_REQUEST`                                                                                                                                                                                | `true` in the service, `false` in the root compose file | yes                             | Sign the OID4VP request object                                                                                                                                             |
+| `OID4VP_LEGACY_CLIENT_ID_SCHEME`                                                                                                                                                                     | `false`                                                 | yes                             | Emit the pre-draft-22 request shape (unsigned)                                                                                                                             |
+| `VERIFIER_DID`                                                                                                                                                                                       | none                                                    | yes, as `OID4VC_VERIFIER_DID`   | DID that signs request objects. Wallets must be able to resolve it (a `did:web`).                                                                                          |
+| `ENABLE_AUTH`                                                                                                                                                                                        | `false`                                                 | yes                             | Require a bearer token on `POST /oid4vc/offer`                                                                                                                             |
+| `JWKS_URI`                                                                                                                                                                                           | none                                                    | yes                             | Key set for that token. Required when `ENABLE_AUTH=true`.                                                                                                                  |
+| `AUTH_ISSUER`                                                                                                                                                                                        | derived from `JWKS_URI`                                 | yes                             | Comma-separated accepted token `iss` values                                                                                                                                |
+| `OFFER_TTL`                                                                                                                                                                                          | `600`                                                   | no                              | Seconds an offer lasts                                                                                                                                                     |
+| `NONCE_TTL`                                                                                                                                                                                          | `300`                                                   | no                              | Seconds a `c_nonce` lasts                                                                                                                                                  |
+| `ACCESS_TOKEN_TTL`                                                                                                                                                                                   | `300`                                                   | no                              | Seconds an access token lasts                                                                                                                                              |
+| `DEFERRED_TTL`                                                                                                                                                                                       | `86400`                                                 | no                              | Seconds a deferred-issuance transaction lasts                                                                                                                              |
+| `VP_TXN_TTL`                                                                                                                                                                                         | `300`                                                   | no                              | Seconds a presentation transaction lasts                                                                                                                                   |
+| `ISSUER_DISPLAY_NAME`                                                                                                                                                                                | none                                                    | no                              | Issuer name shown by wallets. Empty: no `display` in the metadata.                                                                                                         |
+| `ISSUER_DISPLAY_LOGO_URI`                                                                                                                                                                            | none                                                    | no                              | Issuer logo URL                                                                                                                                                            |
+| `ISSUER_DISPLAY_LOCALE`                                                                                                                                                                              | `en-US`                                                 | no                              | Locale of the issuer display                                                                                                                                               |
+| `DEFAULT_DISPLAY_LOCALE`                                                                                                                                                                             | `en-US`                                                 | no                              | Locale added to SD-JWT VC type metadata display entries that have none                                                                                                     |
+| `ADVERTISE_OWN_CREDENTIALS_ONLY`                                                                                                                                                                     | `false`                                                 | no                              | List only credentials this issuer authored in issuer metadata                                                                                                              |
+| `REJECT_UNREQUESTED_DISCLOSURES`                                                                                                                                                                     | `false`                                                 | no                              | Refuse a presentation that discloses more than requested                                                                                                                   |
+| `OFFER_REQUIRES_STAFF`                                                                                                                                                                               | `false`                                                 | no                              | Require the `OFFER_STAFF_ROLE` role on `POST /oid4vc/offer`                                                                                                                |
+| `OFFER_STAFF_ROLE`                                                                                                                                                                                   | `issuer-staff`                                          | no                              | Role name for the setting above                                                                                                                                            |
+| `OIDC_ISSUER`                                                                                                                                                                                        | none                                                    | no                              | Issuer of any OpenID Connect provider to use as authorization server. Setting it turns the feature on.                                                                     |
+| `OIDC_JWKS_URI`                                                                                                                                                                                      | read from discovery                                     | no                              | Where to fetch the provider's keys                                                                                                                                         |
+| `OIDC_AUDIENCE`                                                                                                                                                                                      | none                                                    | no                              | Required `aud` of provider access tokens. Unset accepts any audience and logs a warning.                                                                                   |
+| `OIDC_ROLES_CLAIM`                                                                                                                                                                                   | `realm_access.roles`                                    | no                              | Claim (or dotted path) that holds roles                                                                                                                                    |
+| `OIDC_SUBJECT_CLAIM`                                                                                                                                                                                 | none                                                    | no                              | Token claim with the subject's registry key                                                                                                                                |
+| `OIDC_SUBJECT_VERIFIED_CLAIM`                                                                                                                                                                        | none                                                    | no                              | Claim that must be `true` before the subject claim is trusted, e.g. `email_verified`                                                                                       |
+| `OIDC_ENFORCE_CREDENTIAL_SCOPE`                                                                                                                                                                      | `false`                                                 | no                              | Require the token scope to include the credential's scope                                                                                                                  |
+| `KEYCLOAK_PUBLIC_URL`, `KEYCLOAK_INTERNAL_URL`, `KEYCLOAK_REALM`                                                                                                                                     | none, none, `sunbird-rc`                                | no                              | Shorthand for Keycloak. Used when `OIDC_ISSUER` is not set. `KEYCLOAK_SUBJECT_CLAIM` and `KEYCLOAK_AUDIENCE` are older names for `OIDC_SUBJECT_CLAIM` and `OIDC_AUDIENCE`. |
+| `REGISTRY_BASE_URL`                                                                                                                                                                                  | none                                                    | no                              | Registry address, for claims taken from registry records                                                                                                                   |
+| `REGISTRY_SUBJECT_ENTITY`, `REGISTRY_SUBJECT_KEY`, `REGISTRY_SUBJECT_SCOPE_FIELD`, `REGISTRY_SUBJECT_SCOPE_VALUE`, `REGISTRY_RELATED_ENTITIES`, `REGISTRY_CLAIM_ALIASES`, `REGISTRY_BIRTHDATE_FIELD` | none                                                    | no                              | Which registry entities and fields supply the claims of a self-issued credential                                                                                           |
+| `CLAIM_SOURCE_MAP`, `CLAIM_SOURCE_DEFAULT`, `CLAIM_SOURCE_<NAME>_URL` (with `_TOKEN`, `_TIMEOUT_MS`)                                                                                                 | none, `registry`                                        | no                              | Where claims come from for each credential type                                                                                                                            |

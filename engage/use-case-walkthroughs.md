@@ -51,8 +51,6 @@ These videos walk through how Sunbird RC's Registry and Credentials components c
 {% endcolumn %}
 
 {% column width="41.666666666666664%" %}
-&#x20;
-
 <div data-with-frame="true"><figure><img src="https://lh3.googleusercontent.com/d/1IdwVXQXVZWNE1ozYX0suT5M5PzUz7wtL" alt="Education demo, part 1"><figcaption></figcaption></figure></div>
 {% endcolumn %}
 {% endcolumns %}
@@ -102,8 +100,6 @@ These videos walk through how Sunbird RC's Registry and Credentials components c
 {% endcolumn %}
 
 {% column width="41.666666666666664%" %}
-&#x20;
-
 <div data-with-frame="true"><figure><img src="https://1708923393-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2F5AiA9iZeHXWMn8BoXoxo%2Fuploads%2FudsOCd5GchCgL0u2D7mA%2F1792048329677995.gif?alt=media&#x26;token=06b746fe-c9f9-4933-a97a-d40aaf421877" alt=""><figcaption></figcaption></figure></div>
 {% endcolumn %}
 {% endcolumns %}
@@ -154,8 +150,6 @@ These videos walk through how Sunbird RC's Registry and Credentials components c
 {% endcolumn %}
 
 {% column width="41.666666666666664%" %}
-&#x20;
-
 <div data-with-frame="true"><figure><img src="../.gitbook/assets/qr_presentation.gif" alt=""><figcaption></figcaption></figure></div>
 {% endcolumn %}
 {% endcolumns %}
@@ -205,8 +199,6 @@ These videos walk through how Sunbird RC's Registry and Credentials components c
 {% endcolumn %}
 
 {% column width="41.666666666666664%" %}
-&#x20;
-
 <div data-with-frame="true"><figure><img src="../.gitbook/assets/farmer_intro.gif" alt=""><figcaption></figcaption></figure></div>
 {% endcolumn %}
 {% endcolumns %}
@@ -256,8 +248,6 @@ These videos walk through how Sunbird RC's Registry and Credentials components c
 {% endcolumn %}
 
 {% column width="41.666666666666664%" %}
-&#x20;
-
 <div data-with-frame="true"><figure><img src="../.gitbook/assets/farmer_cred.gif" alt="Agriculture demo, part 2"><figcaption></figcaption></figure></div>
 {% endcolumn %}
 {% endcolumns %}
@@ -307,8 +297,6 @@ These videos walk through how Sunbird RC's Registry and Credentials components c
 {% endcolumn %}
 
 {% column width="41.66666666666667%" %}
-&#x20;
-
 <div data-with-frame="true"><figure><img src="https://lh3.googleusercontent.com/d/1T7lYv2ueB9LK3wK2_u7eMFxjLSF8Spwf" alt="Agriculture demo, part 3"><figcaption></figcaption></figure></div>
 {% endcolumn %}
 {% endcolumns %}

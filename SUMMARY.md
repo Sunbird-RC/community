@@ -3,12 +3,12 @@
 ## Learn
 
 * [Welcome Aboard!](README.md)
-* [Overview](learn/readme/README.md)
-  * [Why do we need Sunbird RC?](learn/readme/why-do-we-need-sunbird-rc.md)
-  * [What Sunbird RC is and what it's not?](learn/readme/what-sunbird-rc-is-and-what-its-not.md)
-  * [Core Capabilities](learn/readme/core-capabilities.md)
-  * [Workflows](learn/readme/workflows.md)
-  * [Possibilities](learn/readme/possibilities.md)
+* [Overview](learn/readme-1/README.md)
+  * [Why do we need Sunbird RC?](learn/readme-1/why-do-we-need-sunbird-rc.md)
+  * [What Sunbird RC is and what it's not?](learn/readme-1/what-sunbird-rc-is-and-what-its-not.md)
+  * [Core Capabilities](learn/readme-1/core-capabilities.md)
+  * [Workflows](learn/readme-1/workflows.md)
+  * [Possibilities](learn/readme-1/possibilities.md)
 * [Adopters](learn/adopters.md)
 * [Performance benchmarks](learn/performance-benchmarks.md)
 
@@ -54,7 +54,8 @@
     * [v2.0.3](use/releases/registry/v2.0.3.md)
     * [v1.0.0](use/releases/registry/v1.0.0.md)
   * [Credentialling](use/releases/credentialing/README.md)
-    * [🚀 v2.1.0 — Latest release](use/releases/credentialing/v2.1.0-latest-release.md)
+    * [🚀 v2.2.0 — Latest release](use/releases/credentialing/v2.2.0-latest-release.md)
+    * [v2.1.0](use/releases/credentialing/v2.1.0-latest-release.md)
     * [v2.0.3](use/releases/credentialing/v2.0.3.md)
     * [v2.0.0](use/releases/credentialing/v2.0.0.md)
 
@@ -63,7 +64,6 @@
 * [Discussion Forum](engage/discussions.md)
 * [Use case Walkthroughs](engage/use-case-walkthroughs.md)
 * [Age Assurance - Reference Solution](engage/age-assurance-reference-solution.md)
-* [Education - Reference Solution](engage/education-reference-solution.md)
 * [Contributing](engage/contributing.md)
 * [Contribution Guidebook](engage/contribution-guidebook.md)
 * [Code of Conduct](engage/code-of-conduct.md)

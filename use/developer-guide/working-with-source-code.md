@@ -15,7 +15,7 @@ This page is for building and running the **Registry** from source, for example 
 | Use Registry and Credentials together from source | This page, then enable **Credentials (Signature V2)** under [Feature services](working-with-source-code.md#feature-services)            |
 
 {% hint style="info" %}
-**Already running Sunbird RC?** Read the release notes for the version you're moving to before rebuilding — [Credentials v2.1.0](../releases/credentialing/v2.1.0-latest-release.md) and [Registry v2.0.3](../releases/registry/v2.0.3.md). If your registry signs with the legacy signer, see **Signature V1 or V2** below before changing any signature settings.
+**Already running Sunbird RC?** Read the release notes for the version you're moving to before rebuilding — [Credentials v2.2.0](../releases/credentialing/v2.2.0-latest-release.md) and [Registry v2.2.0](../releases/credentialing/v2.2.0-latest-release.md). If your registry signs with the legacy signer, see **Signature V1 or V2** below before changing any signature settings.
 {% endhint %}
 
 {% hint style="info" %}
@@ -26,12 +26,14 @@ This page is for building and running the **Registry** from source, for example 
 {% step %}
 ### Compile the registry
 
+{% code collapsedlinecount="10" %}
 ```bash
 $ sh configure-dependencies.sh
 $ cd java
 $ ./mvnw clean install -DskipTests
 $ cd ..
 ```
+{% endcode %}
 
 This produces a JAR in `java/registry/target`.
 {% endstep %}
@@ -55,11 +57,13 @@ Create a `_schemas/` folder at `java/registry/src/main/resources/public/` and pl
 {% step %}
 ### Start the dependent services
 
+{% code collapsedlinecount="10" %}
 ```bash
 $ curl https://raw.githubusercontent.com/Sunbird-RC/registry-cli/main/src/templates/docker-compose.yml > docker-compose.yml
 $ curl https://raw.githubusercontent.com/Sunbird-RC/registry-cli/main/src/templates/config/keycloak/realm-export.json > imports/realm-export.json
 $ docker-compose up kc db es cs
 ```
+{% endcode %}
 
 This starts Keycloak (`kc`), Postgres (`db`), ElasticSearch (`es`), and the Claims Service (`cs`).
 {% endstep %}
@@ -82,9 +86,11 @@ Update the frontend URL whenever the deploy DNS changes.
 {% step %}
 ### Run the registry
 
+{% code collapsedlinecount="10" %}
 ```bash
 $ java -jar java/registry/target/registry.jar
 ```
+{% endcode %}
 {% endstep %}
 {% endstepper %}
 

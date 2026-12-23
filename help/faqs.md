@@ -56,6 +56,8 @@ Yes, Sunbird RC supports the issuance of credentials in multiple languages. Orga
 
 Yes, the credentials issued by Sunbird RC are usable offline.
 
+A signature check works without a network when the verifier holds the issuer's public key. A revocation check needs the issuer's status list, which a verifier fetches over HTTP and may cache for the list's `ttl` (default 300 seconds from release v2.2.0).
+
 </details>
 
 <details>
@@ -152,7 +154,7 @@ We should understand the Sunbird registry and credentials first before jumping d
 4. Understand how to configure a schema, micro level details are here - [link](https://rc.sunbird.org/use/developers-guide/functional-registry/schema-setup/schema-configuration)
 5. Check the Api references for registry - [link](https://rc.sunbird.org/api-reference/registry-apis)
 6. Try out deployments with default configurations to understand more, installation guides are there
-   * If your requirement is only credentialing, you can checkout this - [link](https://github.com/Sunbird-RC/devops/tree/main/deploy-as-code/docker/v2/credentialling) , Also checkout this demo project -&#x20;
+   * If your requirement is only credentialing, you can checkout this - [link](https://github.com/Sunbird-RC/devops/tree/main/deploy-as-code/docker/v2/credentialling) , Also checkout this demo project -
      * [demo-mosip-rc](https://github.com/Sunbird-RC/demo-mosip-rc) (it uses registry for only storing data only) - this has postman collections as well to try out. And one click installation - just start with `make start`
    * If your requirement is registry and credentialing use this - [link](https://github.com/Sunbird-RC/devops/tree/main/deploy-as-code/docker/v2/registry_and_credentialling)
 7. Create your own schemas and then try
@@ -178,9 +180,9 @@ We should understand the Sunbird registry and credentials first before jumping d
 
 <summary><strong>What are the differences between registry release v1 and release v2?</strong></summary>
 
-There are a couple of difference and changes between v1 and v2 releases of registry. we can read more in the release notes on github though. The main difference is here -&#x20;
+There are a couple of difference and changes between v1 and v2 releases of registry. we can read more in the release notes on github though. The main difference is here -
 
-v2 release of registry introduced new signing and credentialing architecture design. v2 release is configurable to use v1 signing services or the new architecture. \
+v2 release of registry introduced new signing and credentialing architecture design. v2 release is configurable to use v1 signing services or the new architecture.\
 The env variables in registry, which can be used to configure or switch between the two versions -
 
 * SIGNATURE\_PROVIDER `dev.sunbirdrc.registry.service.impl.SignatureV2ServiceImpl , dev.sunbirdrc.registry.service.impl.SignatureV1ServiceImpl`
@@ -190,13 +192,13 @@ v2 has pagination support for List entity and Search entity APIs and have differ
 
 Both has difference in signing services and architecture -
 
-| Release v1 and older                                                                               | Release v2                                                                                                                                                                            |
-| -------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Keys used to sign should be created manually and place them in a file config.json before deploying | Keys used to sign are created when issuer is created using identity service while signing using registry. the keys are stored in db and private key part is stored in hashicorp vault |
-| To add new key, create and store them in the file manually and deploy                              | Keys are dynamically created while signing                                                                                                                                            |
-| Are not very safe are private keys also stored in the same file                                    | Are safe as private key is stored in hashicorp vault                                                                                                                                  |
-| Supports only one signature suite `RsaSignature2018`                                               | Has support for different signature suites `Ed25519Signature2020` , `Ed25519Signature2018` ,  `RsaSignature2018`                                                                      |
-| Depends on services certificate-signer, certificate-api                                            | Depends on services identity, credential-schema, credentials and the vault                                                                                                            |
+| Release v1 and older                                                                               | Release v2                                                                                                                                                                                                                                                                                                     |
+| -------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Keys used to sign should be created manually and place them in a file config.json before deploying | Keys used to sign are created when issuer is created using identity service while signing using registry. the keys are stored in db and private key part is stored in hashicorp vault by default (release v2.2.0 can also use Vault Transit, Azure Key Vault or a provider you write, see the questions below) |
+| To add new key, create and store them in the file manually and deploy                              | Keys are dynamically created while signing                                                                                                                                                                                                                                                                     |
+| Are not very safe are private keys also stored in the same file                                    | Are safe as private key is stored in hashicorp vault                                                                                                                                                                                                                                                           |
+| Supports only one signature suite `RsaSignature2018`                                               | Has support for different signature suites `Ed25519Signature2020` , `Ed25519Signature2018` , `RsaSignature2018`. Release v2.2.0 adds the Data Integrity cryptosuites `eddsa-rdfc-2022` and `ecdsa-rdfc-2019`                                                                                                   |
+| Depends on services certificate-signer, certificate-api                                            | Depends on services identity, credential-schema, credentials and the vault                                                                                                                                                                                                                                     |
 
 v2 support complete unique indexes and indexes creation
 
@@ -205,8 +207,6 @@ v2 has a lot more bug fixes which makes it easy to use without facing many error
 v2 can be used to verify any verifiable credentials(with above signature types) then just issued by itself
 
 Above are the main differences between two releases, checkout release notes for more details
-
-#### Facing issues while creating an entity like "User is not allowed to perform the operation on this entity" or "Exception executing consequence for rule 'Create entity owner for newly added owner fields'" or&#x20;
 
 </details>
 
@@ -282,7 +282,7 @@ The registry requires a main DB that is used as the main store for storing all d
 
 <details>
 
-<summary><strong>The registry is throwing unauthorized issues (401) on retrieving entity. The registry       throws "getaddrinfo ENOTFOUND keycloak" error.</strong></summary>
+<summary><strong>The registry is throwing unauthorized issues (401) on retrieving entity. The registry throws "getaddrinfo ENOTFOUND keycloak" error.</strong></summary>
 
 In dev/local setup, it is required that keycloak hostname is added to '/etc/hosts' file.
 
@@ -319,6 +319,102 @@ Firstly [certificate API service](/broken/pages/P6rPTrHCeKZWSSf9t6Or#certificate
 * Explore a sample template here - [svg](https://github.com/Sunbird-RC/demo-certificate-issuance/blob/main/sample.svg?short_path=bd1d135) , [html](https://raw.githubusercontent.com/Sunbird-RC/demo-certificate-issuance/main/samples/TrainingCertificate.html)
 
 _Additionally to know more about how to create a certificate template, please go through the documentation_ [_developers-guide/schema-setup/schema-configuration#certificate-template_](/broken/pages/yKQbObePFqugxBEQVByS#certificate-template)
+
+</details>
+
+## Credentials Section
+
+<details>
+
+<summary><strong>How do I revoke a credential? Can I suspend one and restore it later?</strong></summary>
+
+Yes. In release v2.2.0 of the credentials service, call `POST /credentials/:id/revoke`, `/suspend` or `/reinstate` with a body `{ "reasonCode": "...", "note": "..." }`. `reasonCode` is required and must be an active code for that action. `GET /credentials/status-reasons` lists them. `GET /credentials/:id/status-history` shows every change.
+
+* Revocation is permanent. A revoked credential cannot be suspended or reinstated (409).
+* Suspension is a pause. A suspended credential fails verification until it is reinstated.
+* A credential issued before suspension existed, an mdoc, or one issued while `STATUS_SUSPENSION_ENABLED=false` has no suspension entry and cannot be suspended. Revoke and reissue it.
+* The old `DELETE /credentials/:id` route still revokes, with the reason code `UNSPECIFIED`.
+
+Status lists are off by default. Set `STATUS_LIST_ENABLED=true` and `CREDENTIAL_SERVICE_PUBLIC_URL` to turn them on. Without them, revocation still works for credentials stored in the service, and a verifier asking by id sees it, but there is no published list for other verifiers to read. See Credential status lists.
+
+</details>
+
+<details>
+
+<summary><strong>How does a verifier find out a credential is revoked without calling the issuer?</strong></summary>
+
+Each credential carries a position in a signed list of bits. For JSON-LD and JWT credentials this is a W3C Bitstring Status List entry. For SD-JWT credentials it is also an IETF Token Status List reference (`status.status_list`). The verifier fetches the list from the public route `GET /credentials/status-list/:id` (or `/:id/token` for the IETF form) and reads one position. The issuer does not see which position was read. Lists are 131,072 positions by default (`STATUS_LIST_LENGTH`), and a new list starts when half of one has been handed out (`STATUS_LIST_FILL_LIMIT`). Positions are chosen at random.
+
+Revocations can take up to the list's cache time (`STATUS_LIST_TTL`, default 300 seconds) to reach verifiers. mdoc credentials carry no status.
+
+</details>
+
+<details>
+
+<summary><strong>What does verification say when a credential's status cannot be checked?</strong></summary>
+
+The result is `NOT_CHECKED`, never "valid". By default a credential that declared a status which could not be checked (for example, the list is unreachable or its signature is invalid) is rejected. A credential that never declared a status (no entry, or an mdoc) is accepted with a warning. An operator can accept the first case as well with `ALLOW_UNCHECKED_STATUS=true`.
+
+</details>
+
+<details>
+
+<summary><strong>Where are the signing keys stored? Can I use Azure Key Vault or an HSM?</strong></summary>
+
+In v2.1.0 the private keys are in HashiCorp Vault. In release v2.2.0 the identity service has a `KEY_PROVIDER` setting:
+
+| Value                | Where keys live                                                     |
+| -------------------- | ------------------------------------------------------------------- |
+| `vault-kv` (default) | Vault key-value store, as in v2.1.0                                 |
+| `vault-transit`      | Vault Transit. The service sends data to Vault to sign.             |
+| `azure-keyvault`     | Azure Key Vault. `KEY_PROTECTION` is `hsm` (default) or `software`. |
+| `custom`             | A module you write, named in `KEY_PROVIDER_MODULE`                  |
+
+The code has no other providers, so for another HSM or cloud KMS write a custom provider. See Signing key management.
+
+</details>
+
+<details>
+
+<summary><strong>Which credential formats and proof types are supported?</strong></summary>
+
+Formats: `ldp_vc` (JSON-LD), `jwt_vc_json`, `vc+sd-jwt` and `mso_mdoc`. In presentation requests the service also treats `dc+sd-jwt` as the same format as `vc+sd-jwt`.
+
+For JSON-LD the proof depends on the key type. Keys created as in v2.1.0 keep `Ed25519Signature2020`, `Ed25519Signature2018` or `RsaSignature2018`. In release v2.2.0, Ed25519 `Multikey` keys use the Data Integrity cryptosuite `eddsa-rdfc-2022` and P-256 keys use `ecdsa-rdfc-2019`. See Data Integrity proofs.
+
+With the status list on, a JSON-LD credential must be VC Data Model 2.0. A caller that sends VC 1.1 is refused unless the operator sets `STATUS_LIST_CREDENTIAL_VERSION=2.0`, which converts it.
+
+</details>
+
+<details>
+
+<summary><strong>Which wallets work? Does it work with Inji?</strong></summary>
+
+Any wallet that supports OpenID4VCI (issuance) and OpenID4VP (presentation) can be used with the optional OID4VC service. The service has a draft-13 compatibility mode (`DRAFT13_COMPAT_MODE=true`) that emits the shapes MOSIP Inji Wallet expects. It also has an option for wallets, such as walt.id, that expect the older `client_id_scheme` request shape (`OID4VP_LEGACY_CLIENT_ID_SCHEME=true`). Sunbird RC does not ship a wallet. Check your wallet against your own deployment before relying on it.
+
+</details>
+
+<details>
+
+<summary><strong>Can a wallet user be asked for a PIN or code before getting a credential?</strong></summary>
+
+Yes, in release v2.2.0. Create the offer with `tx_code_required: true`. The holder must enter a 6-digit transaction code at the token step. The code is returned once to the system that created the offer. Send it to the holder by a different channel from the offer (SMS, email, in person). Three wrong codes end the offer. An offer gives one credential and expires (default 600 seconds, `OFFER_TTL`).
+
+</details>
+
+<details>
+
+<summary><strong>Do I need Keycloak to issue credentials to wallets?</strong></summary>
+
+For pre-authorized offers, the service mints its own access token and needs no external authorization server. For the authorization code flow, any OIDC provider that issues JWT access tokens can be the authorization server (`OIDC_ISSUER`). It does not have to be Keycloak. Keycloak is still used to protect `POST /oid4vc/offer` when `ENABLE_AUTH=true`.
+
+</details>
+
+<details>
+
+<summary><strong>Do schema and credential ids have to resolve as DIDs?</strong></summary>
+
+By default no. In release v2.2.0 the credentials service mints a credential id and the schema service mints a schema id without creating a DID document. Set `RESOLVABLE_CREDENTIAL_IDS=true` or `RESOLVABLE_SCHEMA_IDS=true` if you need those ids to resolve through the identity service.
 
 </details>
 

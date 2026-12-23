@@ -11,5 +11,5 @@ Choose a **quick start** to try Sunbird RC on your machine, or a **production** 
 <table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th></tr></thead><tbody><tr><td><strong>Helm setup</strong></td><td>Registry · Deployment on Kubernetes, from the <code>devops</code> repo.</td><td><a href="helm-setup.md">helm-setup.md</a></td></tr><tr><td><strong>Credentialling Services — Helm</strong></td><td>Credentials · See the Helm tab of the Credentialling Services setup.</td><td><a href="credentialling-services-setup-dev-docker-helm.md">credentialling-services-setup-dev-docker-helm.md</a></td></tr></tbody></table>
 
 {% hint style="warning" %}
-The production deployment guides are being reviewed for v2.1.0. Check with the community on [GitHub Discussions](https://github.com/orgs/Sunbird-RC/discussions) before deploying to production.
+The production deployment guides are being reviewed for v2.2.0. Check with the community on [GitHub Discussions](https://github.com/orgs/Sunbird-RC/discussions) before deploying to production.
 {% endhint %}

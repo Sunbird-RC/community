@@ -7,4 +7,3 @@ description: 'Checkout the connectors here:'
 {% content-ref url="openid-for-verifiable-credentials-oid4vci.md" %}
 [openid-for-verifiable-credentials-oid4vci.md](openid-for-verifiable-credentials-oid4vci.md)
 {% endcontent-ref %}
-
