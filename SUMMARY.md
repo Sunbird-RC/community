@@ -64,6 +64,7 @@
 * [Discussion Forum](engage/discussions.md)
 * [Use case Walkthroughs](engage/use-case-walkthroughs.md)
 * [Age Assurance - Reference Solution](engage/age-assurance-reference-solution.md)
+* [Education - Reference Solution](engage/education-reference-solution.md)
 * [Contributing](engage/contributing.md)
 * [Contribution Guidebook](engage/contribution-guidebook.md)
 * [Code of Conduct](engage/code-of-conduct.md)
